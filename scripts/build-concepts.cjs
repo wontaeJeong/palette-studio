@@ -5,4 +5,4 @@ fs.writeFileSync(
   path.resolve(__dirname, "../css/concepts.css"),
   concepts.concepts.map((c) => concepts.css(c.id)).join("\n"),
 );
-console.log("Built css/concepts.css from nine shared concept contracts");
+console.log("Built css/concepts.css from " + concepts.concepts.length + " shared concept contracts");

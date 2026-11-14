@@ -1,6 +1,6 @@
 # Design Style Refresh Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Refresh nine existing concepts and add fifteen usable styles, with searchable previews and matching selected design contracts.
 
@@ -33,11 +33,11 @@
 
 **Interfaces:** Preserve concepts/get(id)/css(id)/brief(id). Add groups: {id,name}[], search(query='', group='all'): Concept[], checklist(id): string[]. Concept adds group, era, useCases, principles:{layout,typography,surface,interaction,responsive}, avoid:string[], recommended:{palettes:string[],body:string,code:string,style:string}, references:{title,url}[], reviewed:string. Tokens extend existing shape variables without semantic colors or font-family changes.
 
-- [ ] Write test-concept-refresh.cjs: assert exact 24 IDs, six nonempty groups, searchable Korean/English/whitespace, valid recommended IDs, selected metadata/guidance, all new IDs accepted by both schemas, invalid IDs rejected, and legacy normalization preserved.
-- [ ] Run `node scripts/test-concept-refresh.cjs`; Expected: FAIL because only nine concepts exist.
-- [ ] Implement structured metadata, distinct CSS role recipes, responsive/reduced-state guards and detailed brief/checklist. Preserve legacy ID order before appended IDs. Build generated CSS and extend schema enums.
-- [ ] Run `node scripts/test-concept-refresh.cjs` and `node scripts/test-design-concepts.cjs`; Expected: PASS. Existing test enumerates the new authoritative list while separately asserting legacy IDs.
-- [ ] Commit shared source, generated CSS, schemas and tests: `feat: expand shared design concepts to 24 styles`.
+- [x] Write test-concept-refresh.cjs: assert exact 24 IDs, six nonempty groups, searchable Korean/English/whitespace, valid recommended IDs, selected metadata/guidance, all new IDs accepted by both schemas, invalid IDs rejected, and legacy normalization preserved.
+- [x] Run `node scripts/test-concept-refresh.cjs`; Expected: FAIL because only nine concepts exist.
+- [x] Implement structured metadata, distinct CSS role recipes, responsive/reduced-state guards and detailed brief/checklist. Preserve legacy ID order before appended IDs. Build generated CSS and extend schema enums.
+- [x] Run `node scripts/test-concept-refresh.cjs` and `node scripts/test-design-concepts.cjs`; Expected: PASS. Existing test enumerates the new authoritative list while separately asserting legacy IDs.
+- [x] Commit shared source, generated CSS, schemas and tests: `feat: expand shared design concepts to 24 styles`.
 
 ### Task 2: Searchable concept selection
 
@@ -45,11 +45,11 @@
 
 **Interfaces:** Consume groups/search/get from Task 1. Add #concept-search, #concept-group, #concept-count, #concept-current, #concept-reset. Keep [data-choose-concept] and #catalog-concept compatibility. Discovery state is local to catalog.js and never serialized.
 
-- [ ] Write browser test: offline index/catalog have 24 cards; search Swiss and Korean terms; filter material; selected item remains selected when hidden; no results/reset; typing retains focus and caret; concept selection retains palette/fonts/navigation/motion; reload restores concept; 390px keyboard selection works.
-- [ ] Run `NODE_PATH=/private/tmp/palette-workspace-qa/node_modules node scripts/check-concept-discovery.cjs`; Expected: FAIL missing discovery controls.
-- [ ] Add accessible search/category/count/current/empty state UI, partial discovery rendering, escaped metadata, recommendation labels and reference links. Keep selection focus with preventScroll, share URLs and old dropdowns.
-- [ ] Run discovery test plus check-preset-recommendations.cjs and check-studio-flow.cjs; Expected: PASS.
-- [ ] Commit: `feat: add searchable categorized concept discovery`.
+- [x] Write browser test: offline index/catalog have 24 cards; search Swiss and Korean terms; filter material; selected item remains selected when hidden; no results/reset; typing retains focus and caret; concept selection retains palette/fonts/navigation/motion; reload restores concept; 390px keyboard selection works.
+- [x] Run `NODE_PATH=/private/tmp/palette-workspace-qa/node_modules node scripts/check-concept-discovery.cjs`; Expected: FAIL missing discovery controls.
+- [x] Add accessible search/category/count/current/empty state UI, partial discovery rendering, escaped metadata, recommendation labels and reference links. Keep selection focus with preventScroll, share URLs and old dropdowns.
+- [x] Run discovery test plus check-preset-recommendations.cjs and check-studio-flow.cjs; Expected: PASS.
+- [x] Commit: `feat: add searchable categorized concept discovery`.
 
 ### Task 3: Shared exports, motion and actual library previews
 
@@ -57,11 +57,11 @@
 
 **Interfaces:** Consume brief/checklist/css from Task 1. Add motion?:string to PreviewOptions; pass data-ps-motion to preview and portal roots. All .ps-* surfaces and controls use the same generated concept CSS from selected-style.css or css/concepts.css; adapter CSS only defines library-specific base behavior.
 
-- [ ] Write tests: each concept exports its own brief and QA at all three scopes; CLI selected CSS matches core and --check is nonmutating; one selected CSS contract; selected fonts unchanged. Browser test asserts new shape rules in each library and glass/expressive/brutalist overlays, motion none and reduced settings.
-- [ ] Run the handoff and browser tests; Expected: FAIL missing QA and motion/role integration.
-- [ ] Wire shared checklist and selected contract. Propagate motion to vanilla and React scopes, remove duplicated per-concept adapter rules, keep overlay positions and original library behavior. Build pinned library sources with `npm ci`, `npm test`, `npm run build` in examples/library-preview.
-- [ ] Run test-concept-handoff.cjs, test-design-handoff.cjs, test-ui-libraries.cjs, check-handoff-schemas.cjs, check-concept-library.cjs, check-library-browser.cjs and check-component-concepts.cjs; Expected: PASS.
-- [ ] Commit: `feat: synchronize concept exports and library surfaces`.
+- [x] Write tests: each concept exports its own brief and QA at all three scopes; CLI selected CSS matches core and --check is nonmutating; one selected CSS contract; selected fonts unchanged. Browser test asserts new shape rules in each library and glass/expressive/brutalist overlays, motion none and reduced settings.
+- [x] Run the handoff and browser tests; Expected: FAIL missing QA and motion/role integration.
+- [x] Wire shared checklist and selected contract. Propagate motion to vanilla and React scopes, remove duplicated per-concept adapter rules, keep overlay positions and original library behavior. Build pinned library sources with `npm ci`, `npm test`, `npm run build` in examples/library-preview.
+- [x] Run test-concept-handoff.cjs, test-design-handoff.cjs, test-ui-libraries.cjs, check-handoff-schemas.cjs, check-concept-library.cjs, check-library-browser.cjs and check-component-concepts.cjs; Expected: PASS.
+- [x] Commit: `feat: synchronize concept exports and library surfaces`.
 
 ### Task 4: Browser verification, documentation and offline delivery
 
@@ -69,11 +69,11 @@
 
 **Interfaces:** Consume the finished 24-concept UI and contracts. Save a reproducible visual contact sheet and concise 24-row evidence table, with at least three visible distinctions per concept, source dates, responsive/fallback results and limitations.
 
-- [ ] Add browser coverage for all 24 concepts at desktop/390/320 in both modes with long text, meaningful computed geometry checks, screenshot capture, control/error/focus states and none/reduced/forced-color behavior. Update old hardcoded nine-card assertions.
-- [ ] Run new browser suite; Expected: all usable states pass, or a reproducible visual failure guides a narrowly scoped fix.
-- [ ] Inspect actual screenshots/contact sheets, repair verified clipping or indistinct styles with a reproducing assertion, document the 24 design contracts and recommendations. Preserve source links and public/project design.md distinction.
-- [ ] Run all existing pure tests and impacted browser regressions, `node scripts/audit.mjs`, `python3 scripts/bundle.py`, standalone offline browser tests, `node scripts/capture-previews.cjs`, `node scripts/check-screenshot-freshness.cjs`, `git diff --check`; Expected: PASS. Browser commands use the existing external Playwright NODE_PATH and approved local execution when needed.
-- [ ] Commit: `docs: verify and document refreshed design catalog`.
+- [x] Add browser coverage for all 24 concepts at desktop/390/320 in both modes with long text, meaningful computed geometry checks, screenshot capture, control/error/focus states and none/reduced/forced-color behavior. Update old hardcoded nine-card assertions.
+- [x] Run new browser suite; Expected: all usable states pass, or a reproducible visual failure guides a narrowly scoped fix.
+- [x] Inspect actual screenshots/contact sheets, repair verified clipping or indistinct styles with a reproducing assertion, document the 24 design contracts and recommendations. Preserve source links and public/project design.md distinction.
+- [x] Run all existing pure tests and impacted browser regressions, `node scripts/audit.mjs`, `python3 scripts/bundle.py`, standalone offline browser tests, `node scripts/capture-previews.cjs`, `node scripts/check-screenshot-freshness.cjs`, `git diff --check`; Expected: PASS. Browser commands use the existing external Playwright NODE_PATH and approved local execution when needed.
+- [x] Commit: `docs: verify and document refreshed design catalog`.
 
 ### Task 5: Whole-branch review and completion
 

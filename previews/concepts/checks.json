@@ -1,0 +1,831 @@
+{
+  "verified": "2026-11-14",
+  "widths": [
+    1440,
+    390,
+    320
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "concepts": 24,
+  "observations": [
+    {
+      "id": "minimal",
+      "mode": "light",
+      "traits": [
+        "평면 구획",
+        "여백 위계",
+        "절제된 제목"
+      ],
+      "radius": "8px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "24px",
+      "titleWeight": "650",
+      "tracking": "-0.6px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "minimal",
+      "mode": "dark",
+      "traits": [
+        "평면 구획",
+        "여백 위계",
+        "절제된 제목"
+      ],
+      "radius": "8px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "24px",
+      "titleWeight": "650",
+      "tracking": "-0.6px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "soft",
+      "mode": "light",
+      "traits": [
+        "둥근 그룹",
+        "넓은 간격",
+        "얕은 깊이"
+      ],
+      "radius": "24px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "rgba(0, 0, 0, 0.07) 0px 6px 18px 0px",
+      "titleSize": "26px",
+      "titleWeight": "650",
+      "tracking": "-0.78px",
+      "metricColumns": "134px 134px"
+    },
+    {
+      "id": "soft",
+      "mode": "dark",
+      "traits": [
+        "둥근 그룹",
+        "넓은 간격",
+        "얕은 깊이"
+      ],
+      "radius": "24px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "rgba(0, 0, 0, 0.07) 0px 6px 18px 0px",
+      "titleSize": "26px",
+      "titleWeight": "650",
+      "tracking": "-0.78px",
+      "metricColumns": "134px 134px"
+    },
+    {
+      "id": "editorial",
+      "mode": "light",
+      "traits": [
+        "큰 제목",
+        "가로 규칙선",
+        "읽기 폭"
+      ],
+      "radius": "2px",
+      "border": "1px 0px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "32px",
+      "titleWeight": "500",
+      "tracking": "-1.28px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "editorial",
+      "mode": "dark",
+      "traits": [
+        "큰 제목",
+        "가로 규칙선",
+        "읽기 폭"
+      ],
+      "radius": "2px",
+      "border": "1px 0px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "32px",
+      "titleWeight": "500",
+      "tracking": "-1.28px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "compact",
+      "mode": "light",
+      "traits": [
+        "촘촘한 행",
+        "정렬된 수치",
+        "작은 제목"
+      ],
+      "radius": "4px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "21px",
+      "titleWeight": "700",
+      "tracking": "-0.315px",
+      "metricColumns": "148px 148px"
+    },
+    {
+      "id": "compact",
+      "mode": "dark",
+      "traits": [
+        "촘촘한 행",
+        "정렬된 수치",
+        "작은 제목"
+      ],
+      "radius": "4px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "21px",
+      "titleWeight": "700",
+      "tracking": "-0.315px",
+      "metricColumns": "148px 148px"
+    },
+    {
+      "id": "brutalist",
+      "mode": "light",
+      "traits": [
+        "굵은 경계",
+        "직각 프레임",
+        "오프셋 깊이"
+      ],
+      "radius": "0px",
+      "border": "2px",
+      "borderStyle": "solid",
+      "shadow": "rgb(83, 97, 118) 4px 4px 0px 0px",
+      "titleSize": "30px",
+      "titleWeight": "850",
+      "tracking": "-1.2px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "brutalist",
+      "mode": "dark",
+      "traits": [
+        "굵은 경계",
+        "직각 프레임",
+        "오프셋 깊이"
+      ],
+      "radius": "0px",
+      "border": "2px",
+      "borderStyle": "solid",
+      "shadow": "rgb(176, 190, 209) 4px 4px 0px 0px",
+      "titleSize": "30px",
+      "titleWeight": "850",
+      "tracking": "-1.2px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "glass",
+      "mode": "light",
+      "traits": [
+        "떠 있는 탐색",
+        "재질층",
+        "불투명 본문"
+      ],
+      "radius": "18px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "rgba(0, 0, 0, 0.133) 0px 10px 26px 0px",
+      "titleSize": "26px",
+      "titleWeight": "600",
+      "tracking": "-0.65px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "glass",
+      "mode": "dark",
+      "traits": [
+        "떠 있는 탐색",
+        "재질층",
+        "불투명 본문"
+      ],
+      "radius": "18px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "rgba(0, 0, 0, 0.133) 0px 10px 26px 0px",
+      "titleSize": "26px",
+      "titleWeight": "600",
+      "tracking": "-0.65px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "expressive",
+      "mode": "light",
+      "traits": [
+        "비대칭 곡선",
+        "강한 제목",
+        "주요 동작 구분"
+      ],
+      "radius": "26px 8px",
+      "border": "2px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "34px",
+      "titleWeight": "850",
+      "tracking": "-1.53px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "expressive",
+      "mode": "dark",
+      "traits": [
+        "비대칭 곡선",
+        "강한 제목",
+        "주요 동작 구분"
+      ],
+      "radius": "26px 8px",
+      "border": "2px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "34px",
+      "titleWeight": "850",
+      "tracking": "-1.53px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "terminal",
+      "mode": "light",
+      "traits": [
+        "직각 프레임",
+        "점선 구획",
+        "정렬된 상태"
+      ],
+      "radius": "0px",
+      "border": "1px",
+      "borderStyle": "dashed",
+      "shadow": "none",
+      "titleSize": "22px",
+      "titleWeight": "650",
+      "tracking": "0.33px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "terminal",
+      "mode": "dark",
+      "traits": [
+        "직각 프레임",
+        "점선 구획",
+        "정렬된 상태"
+      ],
+      "radius": "0px",
+      "border": "1px",
+      "borderStyle": "dashed",
+      "shadow": "none",
+      "titleSize": "22px",
+      "titleWeight": "650",
+      "tracking": "0.33px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "tactile",
+      "mode": "light",
+      "traits": [
+        "낮은 입체감",
+        "하단 경계",
+        "눌림 피드백"
+      ],
+      "radius": "12px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "rgb(83, 97, 118) 0px 3px 0px 0px, rgba(0, 0, 0, 0.07) 0px 8px 18px 0px",
+      "titleSize": "26px",
+      "titleWeight": "700",
+      "tracking": "-0.52px",
+      "metricColumns": "135px 135px"
+    },
+    {
+      "id": "tactile",
+      "mode": "dark",
+      "traits": [
+        "낮은 입체감",
+        "하단 경계",
+        "눌림 피드백"
+      ],
+      "radius": "12px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "rgb(176, 190, 209) 0px 3px 0px 0px, rgba(0, 0, 0, 0.07) 0px 8px 18px 0px",
+      "titleSize": "26px",
+      "titleWeight": "700",
+      "tracking": "-0.52px",
+      "metricColumns": "135px 135px"
+    },
+    {
+      "id": "swiss",
+      "mode": "light",
+      "traits": [
+        "비대칭 제목",
+        "정렬축",
+        "강한 규칙선"
+      ],
+      "radius": "0px",
+      "border": "3px 1px 1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "34px",
+      "titleWeight": "800",
+      "tracking": "-1.36px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "swiss",
+      "mode": "dark",
+      "traits": [
+        "비대칭 제목",
+        "정렬축",
+        "강한 규칙선"
+      ],
+      "radius": "0px",
+      "border": "3px 1px 1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "34px",
+      "titleWeight": "800",
+      "tracking": "-1.36px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "bento",
+      "mode": "light",
+      "traits": [
+        "다른 크기 모듈",
+        "주요 정보 우선",
+        "규칙적인 간격"
+      ],
+      "radius": "20px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "28px",
+      "titleWeight": "750",
+      "tracking": "-0.98px",
+      "metricColumns": "158.547px 117.453px"
+    },
+    {
+      "id": "bento",
+      "mode": "dark",
+      "traits": [
+        "다른 크기 모듈",
+        "주요 정보 우선",
+        "규칙적인 간격"
+      ],
+      "radius": "20px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "28px",
+      "titleWeight": "750",
+      "tracking": "-0.98px",
+      "metricColumns": "158.547px 117.453px"
+    },
+    {
+      "id": "paper",
+      "mode": "light",
+      "traits": [
+        "불투명 종이면",
+        "이중 규칙선",
+        "주석 위계"
+      ],
+      "radius": "3px",
+      "border": "3px 1px 1px",
+      "borderStyle": "double solid solid",
+      "shadow": "rgb(217, 225, 236) 1px 2px 0px 0px",
+      "titleSize": "29px",
+      "titleWeight": "550",
+      "tracking": "-0.58px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "paper",
+      "mode": "dark",
+      "traits": [
+        "불투명 종이면",
+        "이중 규칙선",
+        "주석 위계"
+      ],
+      "radius": "3px",
+      "border": "3px 1px 1px",
+      "borderStyle": "double solid solid",
+      "shadow": "rgb(52, 66, 86) 1px 2px 0px 0px",
+      "titleSize": "29px",
+      "titleWeight": "550",
+      "tracking": "-0.58px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "typographic",
+      "mode": "light",
+      "traits": [
+        "큰 글자 대비",
+        "굵은 제목",
+        "절제된 장식"
+      ],
+      "radius": "0px",
+      "border": "0px 0px 1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "40px",
+      "titleWeight": "850",
+      "tracking": "-2px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "typographic",
+      "mode": "dark",
+      "traits": [
+        "큰 글자 대비",
+        "굵은 제목",
+        "절제된 장식"
+      ],
+      "radius": "0px",
+      "border": "0px 0px 1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "40px",
+      "titleWeight": "850",
+      "tracking": "-2px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "gallery",
+      "mode": "light",
+      "traits": [
+        "넓은 여백",
+        "낮은 경계 밀도",
+        "캡션 위계"
+      ],
+      "radius": "2px",
+      "border": "0px 0px 1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "30px",
+      "titleWeight": "450",
+      "tracking": "-0.75px",
+      "metricColumns": "132px 132px"
+    },
+    {
+      "id": "gallery",
+      "mode": "dark",
+      "traits": [
+        "넓은 여백",
+        "낮은 경계 밀도",
+        "캡션 위계"
+      ],
+      "radius": "2px",
+      "border": "0px 0px 1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "30px",
+      "titleWeight": "450",
+      "tracking": "-0.75px",
+      "metricColumns": "132px 132px"
+    },
+    {
+      "id": "bauhaus",
+      "mode": "light",
+      "traits": [
+        "원과 사각",
+        "비대칭 구획",
+        "형태 대비"
+      ],
+      "radius": "0px 24px 0px 0px",
+      "border": "2px 2px 3px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "32px",
+      "titleWeight": "800",
+      "tracking": "-1.12px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "bauhaus",
+      "mode": "dark",
+      "traits": [
+        "원과 사각",
+        "비대칭 구획",
+        "형태 대비"
+      ],
+      "radius": "0px 24px 0px 0px",
+      "border": "2px 2px 3px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "32px",
+      "titleWeight": "800",
+      "tracking": "-1.12px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "geometric",
+      "mode": "light",
+      "traits": [
+        "각진 구획",
+        "모서리 표시",
+        "정렬 패턴"
+      ],
+      "radius": "2px 18px",
+      "border": "1px 1px 1px 3px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "29px",
+      "titleWeight": "750",
+      "tracking": "0.145px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "geometric",
+      "mode": "dark",
+      "traits": [
+        "각진 구획",
+        "모서리 표시",
+        "정렬 패턴"
+      ],
+      "radius": "2px 18px",
+      "border": "1px 1px 1px 3px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "29px",
+      "titleWeight": "750",
+      "tracking": "0.145px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "clay",
+      "mode": "light",
+      "traits": [
+        "부드러운 볼륨",
+        "넓은 곡선",
+        "분명한 입력"
+      ],
+      "radius": "28px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "rgba(255, 255, 255, 0.333) 0px 2px 0px 0px inset, rgb(217, 225, 236) 0px 6px 0px 0px, rgba(0, 0, 0, 0.094) 0px 12px 24px 0px",
+      "titleSize": "28px",
+      "titleWeight": "750",
+      "tracking": "-0.84px",
+      "metricColumns": "133px 133px"
+    },
+    {
+      "id": "clay",
+      "mode": "dark",
+      "traits": [
+        "부드러운 볼륨",
+        "넓은 곡선",
+        "분명한 입력"
+      ],
+      "radius": "28px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "rgba(255, 255, 255, 0.333) 0px 2px 0px 0px inset, rgb(52, 66, 86) 0px 6px 0px 0px, rgba(0, 0, 0, 0.094) 0px 12px 24px 0px",
+      "titleSize": "28px",
+      "titleWeight": "750",
+      "tracking": "-0.84px",
+      "metricColumns": "133px 133px"
+    },
+    {
+      "id": "layered",
+      "mode": "light",
+      "traits": [
+        "단계별 깊이",
+        "겹치는 구획",
+        "역할 분리"
+      ],
+      "radius": "10px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "rgb(248, 250, 252) 3px 3px 0px 0px, rgb(83, 97, 118) 4px 4px 0px 0px, rgb(241, 245, 249) 7px 7px 0px 0px",
+      "titleSize": "27px",
+      "titleWeight": "650",
+      "tracking": "-0.675px",
+      "metricColumns": "130px 130px"
+    },
+    {
+      "id": "layered",
+      "mode": "dark",
+      "traits": [
+        "단계별 깊이",
+        "겹치는 구획",
+        "역할 분리"
+      ],
+      "radius": "10px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "rgb(15, 20, 29) 3px 3px 0px 0px, rgb(176, 190, 209) 4px 4px 0px 0px, rgb(35, 45, 61) 7px 7px 0px 0px",
+      "titleSize": "27px",
+      "titleWeight": "650",
+      "tracking": "-0.675px",
+      "metricColumns": "130px 130px"
+    },
+    {
+      "id": "industrial",
+      "mode": "light",
+      "traits": [
+        "단단한 프레임",
+        "넓은 라벨",
+        "정렬된 제어부"
+      ],
+      "radius": "3px",
+      "border": "5px 2px 2px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "24px",
+      "titleWeight": "800",
+      "tracking": "0.6px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "industrial",
+      "mode": "dark",
+      "traits": [
+        "단단한 프레임",
+        "넓은 라벨",
+        "정렬된 제어부"
+      ],
+      "radius": "3px",
+      "border": "5px 2px 2px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "24px",
+      "titleWeight": "800",
+      "tracking": "0.6px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "blueprint",
+      "mode": "light",
+      "traits": [
+        "정밀한 규칙선",
+        "모서리 단서",
+        "주석형 라벨"
+      ],
+      "radius": "0px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "25px",
+      "titleWeight": "600",
+      "tracking": "0.5px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "blueprint",
+      "mode": "dark",
+      "traits": [
+        "정밀한 규칙선",
+        "모서리 단서",
+        "주석형 라벨"
+      ],
+      "radius": "0px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "titleSize": "25px",
+      "titleWeight": "600",
+      "tracking": "0.5px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "pixel",
+      "mode": "light",
+      "traits": [
+        "계단 외곽",
+        "정수 간격",
+        "선명한 상태"
+      ],
+      "radius": "0px",
+      "border": "2px",
+      "borderStyle": "solid",
+      "shadow": "rgb(83, 97, 118) 2px 0px 0px 0px, rgb(83, 97, 118) 0px 2px 0px 0px, rgb(217, 225, 236) 4px 4px 0px 0px",
+      "titleSize": "26px",
+      "titleWeight": "800",
+      "tracking": "0.39px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "pixel",
+      "mode": "dark",
+      "traits": [
+        "계단 외곽",
+        "정수 간격",
+        "선명한 상태"
+      ],
+      "radius": "0px",
+      "border": "2px",
+      "borderStyle": "solid",
+      "shadow": "rgb(176, 190, 209) 2px 0px 0px 0px, rgb(176, 190, 209) 0px 2px 0px 0px, rgb(52, 66, 86) 4px 4px 0px 0px",
+      "titleSize": "26px",
+      "titleWeight": "800",
+      "tracking": "0.39px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "retro",
+      "mode": "light",
+      "traits": [
+        "제목 띠",
+        "패널 구획",
+        "입체 버튼"
+      ],
+      "radius": "1px",
+      "border": "2px",
+      "borderStyle": "solid",
+      "shadow": "rgb(83, 97, 118) 2px 2px 0px 0px",
+      "titleSize": "24px",
+      "titleWeight": "700",
+      "tracking": "normal",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "retro",
+      "mode": "dark",
+      "traits": [
+        "제목 띠",
+        "패널 구획",
+        "입체 버튼"
+      ],
+      "radius": "1px",
+      "border": "2px",
+      "borderStyle": "solid",
+      "shadow": "rgb(176, 190, 209) 2px 2px 0px 0px",
+      "titleSize": "24px",
+      "titleWeight": "700",
+      "tracking": "normal",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "deco",
+      "mode": "light",
+      "traits": [
+        "대칭 제목",
+        "이중선",
+        "기하 구획"
+      ],
+      "radius": "4px",
+      "border": "3px 1px",
+      "borderStyle": "double solid",
+      "shadow": "none",
+      "titleSize": "30px",
+      "titleWeight": "600",
+      "tracking": "1.05px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "deco",
+      "mode": "dark",
+      "traits": [
+        "대칭 제목",
+        "이중선",
+        "기하 구획"
+      ],
+      "radius": "4px",
+      "border": "3px 1px",
+      "borderStyle": "double solid",
+      "shadow": "none",
+      "titleSize": "30px",
+      "titleWeight": "600",
+      "tracking": "1.05px",
+      "metricColumns": "140px 140px"
+    },
+    {
+      "id": "y2k",
+      "mode": "light",
+      "traits": [
+        "둥근 제어부",
+        "제한된 광택",
+        "강한 섹션 제목"
+      ],
+      "radius": "22px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "rgba(255, 255, 255, 0.4) 0px 2px 0px 0px inset, rgb(217, 225, 236) 0px 4px 0px 0px, rgba(0, 0, 0, 0.094) 0px 8px 20px 0px",
+      "titleSize": "31px",
+      "titleWeight": "800",
+      "tracking": "-1.085px",
+      "metricColumns": "135px 135px"
+    },
+    {
+      "id": "y2k",
+      "mode": "dark",
+      "traits": [
+        "둥근 제어부",
+        "제한된 광택",
+        "강한 섹션 제목"
+      ],
+      "radius": "22px",
+      "border": "1px",
+      "borderStyle": "solid",
+      "shadow": "rgba(255, 255, 255, 0.4) 0px 2px 0px 0px inset, rgb(52, 66, 86) 0px 4px 0px 0px, rgba(0, 0, 0, 0.094) 0px 8px 20px 0px",
+      "titleSize": "31px",
+      "titleWeight": "800",
+      "tracking": "-1.085px",
+      "metricColumns": "135px 135px"
+    }
+  ]
+}

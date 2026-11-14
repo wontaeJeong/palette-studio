@@ -6,7 +6,7 @@ const path=require('node:path');
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try {
-  for(const entry of ['index.html','catalog.html']) {
+  for(const entry of ['index.html','catalog.html','START-HERE.html']) {
    const page=await browser.newPage({viewport:{width:1440,height:1000}});
    const errors=[];page.on('pageerror',e=>errors.push(String(e)));
    await page.route(/^https?:/,r=>r.abort());

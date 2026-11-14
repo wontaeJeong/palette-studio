@@ -504,4 +504,3 @@ Use --concept-* from selected-style.css; map role selectors to existing componen
 Use --concept-* from selected-style.css; map role selectors to existing components. Put data-concept="y2k" and the selected data-ps-motion on preview and portal roots. Selected fonts stay authoritative; styles control density and sizes. Keep opaque semantic surfaces, code background/border, status labels, visible focus and reduced-motion/forced-colors fallbacks. Layout guidance does not authorize rebuilding the existing application.
 
 참고: [VIBE DESIGN · 스타일 레퍼런스](https://d.playwithai.fun/) · [Canva · 2026 design trends](https://www.canva.com/newsroom/news/design-trends-2026/)
-

@@ -18,4 +18,4 @@ const lines = [
   "브라우저 검사: node scripts/check-concept-discovery.cjs / check-concept-visuals.cjs / check-concept-library.cjs. 시각 비교 캡처와 측정값은 previews/concepts/에 있으며, 실제 동작 검사는 별도로 수행합니다.", "",
   ...concepts.groups.flatMap(g=>["## "+g.name,"",...concepts.concepts.filter(c=>c.group===g.id).flatMap(c=>[concepts.brief(c.id),""])]),
 ];
-fs.writeFileSync(path.resolve(__dirname, "../docs/DESIGN-CONCEPTS.md"), lines.join("\n") + "\n");
+fs.writeFileSync(path.resolve(__dirname, "../docs/DESIGN-CONCEPTS.md"), lines.join("\n").trimEnd() + "\n");

@@ -247,6 +247,7 @@
           esc(config.style) +
           '" data-concept="' +
           config.designSelection.concept +
+          '" data-ps-motion="' + config.designSelection.motion +
           '"><span class="pane-label">' +
           (mode === "light" ? "라이트" : "다크") +
           "</span>" +

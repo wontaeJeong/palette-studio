@@ -20,6 +20,7 @@
       palette: c.palette,
       style: c.style,
       concept: c.designSelection.concept,
+      psMotion: c.designSelection.motion,
     });
   }
   function place(el, trigger) {

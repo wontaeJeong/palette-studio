@@ -55,7 +55,7 @@
    const pane=document.createElement('section');pane.className='library-preview-pane';pane.dataset.library=c.uiLibrary;pane.dataset.theme=theme;pane.dataset.palette=c.palette;
    pane.innerHTML=`<div class="library-pane-label"><strong>${theme.toUpperCase()}</strong><span>${esc(selected.npmPackage)} · ${esc(selected.version)}</span></div><div data-library-mount></div>`;
    host.append(pane);
-   mounts.push(window.PaletteLibraryPreview.mount(pane.querySelector('[data-library-mount]'),{library:c.uiLibrary,theme,palette:c.palette,concept:concept.id,style:c.style,tokens:palette.modes[theme],shape:concept.tokens,density:style,fonts:{...c.fonts,bodyFamily:'var(--kit-font-sans,system-ui)',codeFamily:'var(--kit-font-mono,monospace)'}}));
+   mounts.push(window.PaletteLibraryPreview.mount(pane.querySelector('[data-library-mount]'),{library:c.uiLibrary,theme,palette:c.palette,concept:concept.id,motion:c.designSelection.motion,style:c.style,tokens:palette.modes[theme],shape:concept.tokens,density:style,fonts:{...c.fonts,bodyFamily:'var(--kit-font-sans,system-ui)',codeFamily:'var(--kit-font-mono,monospace)'}}));
   }
  }
  cards.addEventListener('click',e=>{

@@ -69,6 +69,7 @@ jobs:
           node scripts/check-concept-discovery.cjs
           SKIP_CONCEPT_CAPTURES=1 node scripts/check-concept-visuals.cjs
           node scripts/check-concept-library.cjs
+          node scripts/check-concept-regressions.cjs
           node scripts/check-fonts.cjs
           node scripts/check-icon-studio.cjs
           node scripts/check-handoff-browser.cjs

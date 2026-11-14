@@ -81,7 +81,7 @@
 
 **Interfaces:** Entire branch against baseline 54c77a1 and approved spec. No publishing interfaces.
 
-- [ ] Request one fresh whole-branch review with spec, plan, tests, Review Focus and recorded decisions.
-- [ ] Classify findings by user impact; reproduce material defects with failing tests, fix and rerun the affected suite plus final checks.
-- [ ] Confirm clean feature worktree, only intended changes, source main safely up to date, and recorded evidence; commit any fixes.
-- [ ] Provide implementation summary, verification evidence, limitations, branch/worktree and local preview entry point. Keep branch available for review; do not merge or deploy.
+- [x] Request one fresh whole-branch review with spec, plan, tests, Review Focus and recorded decisions.
+- [x] Classify findings by user impact; reproduce material defects with failing tests, fix and rerun the affected suite plus final checks.
+- [x] Confirm clean feature worktree, only intended changes, source main safely up to date, and recorded evidence; commit any fixes.
+- [x] Provide implementation summary, verification evidence, limitations, branch/worktree and local preview entry point. Keep branch available for review; do not merge or deploy.

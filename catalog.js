@@ -327,6 +327,7 @@
       const fontName = id => fonts.fonts.find(f=>f.id===id)?.name || id;
       $('concept-description').innerHTML = '<p>'+esc(c.era)+' · '+esc(c.useCases.join(' / '))+'</p><p>'+esc(c.description)+'</p>' +
         '<ul>'+[c.principles.typography,c.principles.surface,c.principles.interaction].map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>' +
+        '<p><strong>주의사항</strong></p><ul>'+c.avoid.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>' +
         '<p><strong>추천 조합</strong> · 현재 선택은 유지됩니다.<br>팔레트: '+r.palettes.map(id=>esc(palettes.palettes.find(p=>p.id===id).name)).join(' / ') +
         '<br>본문: '+esc(fontName(r.body))+' · 코드: '+esc(fontName(r.code))+'<br>크기·간격: '+esc(palettes.styles.find(s=>s.id===r.style).name)+'</p>' +
         '<p>'+c.references.map(ref=>'<a href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">'+esc(ref.title)+' ↗</a>').join('<br>')+'<br>검토일 '+esc(c.reviewed)+'</p>';
@@ -345,7 +346,7 @@
     $('concept-search').value = ''; $('concept-group').value = 'all';
     renderConceptResults(); $('concept-search').focus({preventScroll:true});
   });
-  function chooseConcept(id) {
+  function chooseConcept(id, focusCard = false) {
     config = core.normalize(
       {
         ...config,
@@ -356,13 +357,13 @@
       icons,
     );
     render();
-    document
+    if (focusCard) document
       .querySelector('[data-choose-concept="' + id + '"]')
       ?.focus({ preventScroll: true });
   }
   $("concept-grid")?.addEventListener("click", (e) => {
     const b = e.target.closest("[data-choose-concept]");
-    if (b) chooseConcept(b.dataset.chooseConcept);
+    if (b) chooseConcept(b.dataset.chooseConcept, true);
   });
   $("catalog-concept")?.addEventListener("change", (e) =>
     chooseConcept(e.target.value),

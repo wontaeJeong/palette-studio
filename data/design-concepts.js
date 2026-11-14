@@ -194,7 +194,9 @@
       const pseudos=s+' '+material+'::before, '+s+material+'::before';
       // A separate decorative layer keeps semantic backgrounds opaque and controls readable.
       out+=layers+' { isolation:isolate; background:var(--color-raised); }\n';
-      out+=local(':is(.mock-top,.mock-nav,.sample-box,.concept-surface)','position:relative;');
+      // Zero specificity supplies a containing block only when the host has no position rule.
+      // Library fixed/absolute/sticky positioning and inline placement continue to win.
+      out+=':where('+layers+') { position:relative; }\n';
       out+=pseudos+' { content:""; pointer-events:none; position:absolute; inset:0; z-index:-1; border-radius:inherit; background-image:linear-gradient(115deg,#FFFFFF44,#FFFFFF00 38%,#FFFFFF18 62%,#FFFFFF00); }\n';
       if(id==='glass') out+='@supports (backdrop-filter:blur(16px)) { '+pseudos+' { backdrop-filter:blur(16px); } }\n@supports not (backdrop-filter:blur(16px)) { '+pseudos+' { display:none; } }\n';
       out+='@media (prefers-reduced-transparency:reduce), (forced-colors:active) { '+pseudos+' { display:none; } }\n';

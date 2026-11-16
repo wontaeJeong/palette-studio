@@ -61,6 +61,7 @@ function ProjectPane({
       data-palette={p.id}
       data-style={config.style}
       data-concept={selection.concept}
+      data-ps-motion={selection.motion}
       data-project-preview
     >
       <div className="project-pane-label">

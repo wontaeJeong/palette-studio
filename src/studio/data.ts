@@ -102,6 +102,17 @@ export type Kit = Omit<PaletteCatalog, "palettes" | "styles"> & {
   styles: Style[];
   tokens: { token: string }[];
 };
+interface Concept extends Named<ConceptId> {
+  traits: string[];
+  tokens: Record<string, string | number>;
+  era: string;
+  useCases: string[];
+  principles: Record<string, string>;
+  avoid: string[];
+  recommended: { palettes: PaletteId[]; body: BodyFontId; code: CodeFontId; style: StyleId };
+  references: { title: string; url: string }[];
+  reviewed: string;
+}
 interface Designs extends DesignCatalog {
   sets: {
     id: SetId;
@@ -128,13 +139,10 @@ interface Designs extends DesignCatalog {
   }[];
   treatments: Record<ComponentVariant, { name: string; rule: string }>;
   concepts: {
-    concepts: (Named<ConceptId> & {
-      traits: string[];
-      tokens: Record<string, string | number>;
-    })[];
-    get(
-      id: ConceptId,
-    ): Named<ConceptId> & { tokens: Record<string, string | number> };
+    concepts: Concept[];
+    groups: { id: string; name: string }[];
+    get(id: ConceptId): Concept;
+    search(query: string, group: string): Concept[];
   };
   navigationPresets: Named<NavigationId>[];
   motionPresets: Named<MotionId>[];

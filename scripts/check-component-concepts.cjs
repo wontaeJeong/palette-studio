@@ -22,6 +22,31 @@ const os = require("node:os");
         .evaluate((el) => (el.open = true));
       await page.locator(`[data-component="${id}"]`).click();
     }
+    if (!only || only === "motion") {
+      await open("button");
+      for (const motion of ["none", "standard", "none"]) {
+        await page.evaluate((motion) => PaletteCatalog.update({
+          designSelection: { concept: "tactile", motion },
+        }), motion);
+        for (const scope of ["#navigation-preview", "#motion-preview"]) {
+          const durations = await page.locator(scope + " .preview-pane").evaluateAll(
+            (nodes) => nodes.map((el) => getComputedStyle(el).getPropertyValue("--concept-duration")),
+          );
+          assert.equal(durations.length, 2);
+          assert(durations.every((value) => motion === "none" ? parseFloat(value) === 0 : parseFloat(value) > 0), scope + " honors selected " + motion + " motion");
+        }
+        for (const scope of ["#component-grid", "#detail-demo"]) {
+          const durations = await page.locator(scope + " .sample-button").evaluateAll(
+            (nodes) => nodes.map((el) => getComputedStyle(el).transitionDuration),
+          );
+          assert(durations.length > 0, scope + " contains real button samples");
+          assert(durations.every((duration) => duration.split(",").every(
+            (value) => motion === "none" ? parseFloat(value) === 0 : parseFloat(value) > 0,
+          )), scope + " honors selected " + motion + " motion");
+        }
+      }
+      await page.keyboard.press("Escape");
+    }
     if (!only || only === "tooltip") {
       await open("tooltip");
       const trigger = page.locator(

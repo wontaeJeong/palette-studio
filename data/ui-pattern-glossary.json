@@ -1,0 +1,1219 @@
+{
+  "version": 1,
+  "scope": "public-thumbnail-and-author-article; partial, not a complete inventory",
+  "observedOn": "2026-11-30",
+  "note": "Standard UI names, independent definitions and design rules. Related demo IDs indicate references, not that the exact pattern has a rendered demo. No copied captions, images, paid dictionary, or unpublished material.",
+  "categories": [
+    {
+      "id": "layout",
+      "name": "레이아웃"
+    },
+    {
+      "id": "cards",
+      "name": "카드 유형"
+    },
+    {
+      "id": "screen-states",
+      "name": "화면 상태"
+    },
+    {
+      "id": "spacing",
+      "name": "간격과 크기"
+    },
+    {
+      "id": "controls",
+      "name": "입력·탐색"
+    },
+    {
+      "id": "overlays-feedback",
+      "name": "오버레이·피드백"
+    },
+    {
+      "id": "content",
+      "name": "콘텐츠·표시"
+    },
+    {
+      "id": "motion-progress",
+      "name": "모션·진행"
+    }
+  ],
+  "sources": {
+    "layout": {
+      "type": "public-thumbnail",
+      "url": "https://www.instagram.com/uxwoodytips/reel/DfloH6HFD6-/",
+      "checked": "2026-11-30",
+      "note": "레이아웃 썸네일에 표시된 명칭"
+    },
+    "cards": {
+      "type": "public-thumbnail",
+      "url": "https://www.instagram.com/uxwoodytips/reel/DgWEVQgozBc/",
+      "checked": "2026-11-30",
+      "note": "카드 유형 썸네일"
+    },
+    "states": {
+      "type": "public-thumbnail",
+      "url": "https://www.instagram.com/uxwoodytips/reel/DgTfmxOwVej/",
+      "checked": "2026-11-30",
+      "note": "화면 상태 썸네일"
+    },
+    "spacing": {
+      "type": "public-thumbnail",
+      "url": "https://www.instagram.com/uxwoodytips/reel/DgQ6yV_zqvK/",
+      "checked": "2026-11-30",
+      "note": "여백과 크기 썸네일"
+    },
+    "distinctions": {
+      "type": "public-thumbnail",
+      "url": "https://www.instagram.com/uxwoodytips/reel/DfUdgerMGzp/",
+      "checked": "2026-11-30",
+      "note": "유사한 UI 구분 썸네일"
+    },
+    "comparisons": {
+      "type": "public-thumbnail",
+      "url": "https://www.instagram.com/uxwoodytips/reel/DgOV-gPFmGc/",
+      "checked": "2026-11-30",
+      "note": "유사한 입력·표시 패턴 썸네일"
+    },
+    "popup": {
+      "type": "public-thumbnail",
+      "url": "https://www.instagram.com/uxwoodytips/p/DgU1VOBHiwD/",
+      "checked": "2026-11-30",
+      "note": "팝업과 모달 비교 썸네일"
+    },
+    "motion": {
+      "type": "public-thumbnail",
+      "url": "https://www.instagram.com/uxwoodytips/reel/DgR7-wki6PV/",
+      "checked": "2026-11-30",
+      "note": "마이크로인터랙션·진행 표시 썸네일에서 판독 가능한 용어"
+    },
+    "article": {
+      "type": "creator-public-article",
+      "url": "https://brunch.co.kr/@cliche-cliche/409",
+      "checked": "2026-11-30",
+      "note": "제작자 공개 글에서 확인한 용어"
+    },
+    "summary": {
+      "type": "public-thumbnail",
+      "url": "https://www.instagram.com/uxwoodytips/reel/DgB83_Fh4NP/",
+      "checked": "2026-11-30",
+      "note": "용어 100개 종합 썸네일은 표시되나 전체 목록은 판독되지 않음; 개별 항목 확정의 근거로 사용하지 않음"
+    }
+  },
+  "entries": [
+    {
+      "id": "hero-section",
+      "category": "layout",
+      "ko": "히어로 섹션",
+      "en": "Hero section",
+      "meaning": "페이지 첫 구간에 제품의 가치와 핵심 행동을 집중시킨다.",
+      "rule": "내부 운영 화면에 습관적으로 적용하지 말고 랜딩의 주요 목표에 사용한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "layout"
+      ]
+    },
+    {
+      "id": "bento-grid",
+      "category": "layout",
+      "ko": "벤토 그리드",
+      "en": "Bento grid",
+      "meaning": "서로 다른 크기의 셀을 모아 여러 주제를 한 화면에 배치한다.",
+      "rule": "셀 크기로 중요도를 전달하고 좁은 화면에서 읽는 순서를 유지한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "layout"
+      ]
+    },
+    {
+      "id": "split-screen",
+      "category": "layout",
+      "ko": "분할 화면",
+      "en": "Split screen",
+      "meaning": "두 영역을 나란히 배치해 비교하거나 목록과 상세를 연결한다.",
+      "rule": "독립 스크롤과 모바일 단일 열 전환을 설계한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "layout"
+      ]
+    },
+    {
+      "id": "card-grid",
+      "category": "layout",
+      "ko": "카드 그리드",
+      "en": "Card grid",
+      "meaning": "독립 객체를 카드 단위로 반복해서 배열한다.",
+      "rule": "정렬 기준과 정보 밀도가 높은 데이터의 표·목록 대안을 검토한다.",
+      "relatedDemoIds": [
+        "card"
+      ],
+      "sources": [
+        "layout"
+      ]
+    },
+    {
+      "id": "sidebar-layout",
+      "category": "layout",
+      "ko": "사이드바 레이아웃",
+      "en": "Sidebar layout",
+      "meaning": "주 탐색 또는 관련 작업을 화면 측면에 배치한다.",
+      "rule": "메뉴 활성 상태, 접힌 상태, 모바일 드로어 전환을 정의한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "layout"
+      ]
+    },
+    {
+      "id": "magazine-layout",
+      "category": "layout",
+      "ko": "매거진 레이아웃",
+      "en": "Magazine layout",
+      "meaning": "콘텐츠 중요도에 따라 열·이미지·텍스트 블록의 비중을 다르게 둔다.",
+      "rule": "편집형 콘텐츠에 적합하며 운영 데이터의 반복 비교에는 사용하지 않는다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "layout"
+      ]
+    },
+    {
+      "id": "dashboard",
+      "category": "layout",
+      "ko": "대시보드",
+      "en": "Dashboard",
+      "meaning": "관찰과 판단에 필요한 지표·상태·작업 진입점을 한 화면에 묶는다.",
+      "rule": "값에 기간·단위·맥락을 표시하고 모든 지표를 KPI 카드로 만들지 않는다.",
+      "relatedDemoIds": [
+        "metric",
+        "data-table",
+        "line-chart"
+      ],
+      "sources": [
+        "layout"
+      ]
+    },
+    {
+      "id": "z-pattern",
+      "category": "layout",
+      "ko": "Z 패턴",
+      "en": "Z-pattern",
+      "meaning": "시선이 좌우와 대각선 방향으로 이동하도록 주요 요소를 배치한다.",
+      "rule": "간단한 소개 화면의 후보로 사용하며 복잡한 업무 흐름에는 강제하지 않는다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "layout"
+      ]
+    },
+    {
+      "id": "full-bleed",
+      "category": "layout",
+      "ko": "풀블리드",
+      "en": "Full bleed",
+      "meaning": "이미지 또는 강조 영역을 컨테이너 안쪽 여백 없이 가장자리까지 확장한다.",
+      "rule": "본문의 읽기 폭과 안전 영역은 별도로 유지한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "layout"
+      ]
+    },
+    {
+      "id": "product-card",
+      "category": "cards",
+      "ko": "상품 카드",
+      "en": "Product card",
+      "meaning": "상품 이미지, 이름, 가격, 핵심 속성과 이동 동작을 묶는다.",
+      "rule": "가격·재고 상태·비교에 필요한 속성의 순서를 일관되게 한다.",
+      "relatedDemoIds": [
+        "card"
+      ],
+      "sources": [
+        "cards"
+      ]
+    },
+    {
+      "id": "list-card",
+      "category": "cards",
+      "ko": "리스트 카드",
+      "en": "List card",
+      "meaning": "대표 정보와 보조 메타데이터를 행에 가까운 카드로 표시한다.",
+      "rule": "행 전체 이동과 내부 보조 동작의 충돌을 방지한다.",
+      "relatedDemoIds": [
+        "list",
+        "card"
+      ],
+      "sources": [
+        "cards"
+      ]
+    },
+    {
+      "id": "overlay-card",
+      "category": "cards",
+      "ko": "오버레이 카드",
+      "en": "Overlay card",
+      "meaning": "이미지나 배경 위에 텍스트·작업 컨트롤을 겹친다.",
+      "rule": "가변 이미지에서도 텍스트 대비를 확보하고 읽기 영역을 분리한다.",
+      "relatedDemoIds": [
+        "card"
+      ],
+      "sources": [
+        "cards"
+      ]
+    },
+    {
+      "id": "carousel-card",
+      "category": "cards",
+      "ko": "캐러셀 카드",
+      "en": "Carousel card",
+      "meaning": "카드 묶음을 가로로 넘겨 탐색한다.",
+      "rule": "키보드·터치 대안을 제공하고 자동 재생을 기본값으로 삼지 않는다.",
+      "relatedDemoIds": [
+        "card"
+      ],
+      "sources": [
+        "cards"
+      ]
+    },
+    {
+      "id": "expandable-card",
+      "category": "cards",
+      "ko": "펼침 카드",
+      "en": "Expandable card",
+      "meaning": "요약에서 추가 내용을 같은 자리에서 확장한다.",
+      "rule": "확장·축소 상태를 명시하고 초점과 레이아웃이 예측 가능해야 한다.",
+      "relatedDemoIds": [
+        "card",
+        "accordion"
+      ],
+      "sources": [
+        "cards"
+      ]
+    },
+    {
+      "id": "swipe-card",
+      "category": "cards",
+      "ko": "스와이프 카드",
+      "en": "Swipe card",
+      "meaning": "좌우 제스처로 카드의 작업 또는 이동을 실행한다.",
+      "rule": "제스처 외 버튼 대안을 제공하고 되돌릴 수 있게 한다.",
+      "relatedDemoIds": [
+        "card"
+      ],
+      "sources": [
+        "cards"
+      ]
+    },
+    {
+      "id": "flip-card",
+      "category": "cards",
+      "ko": "뒤집기 카드",
+      "en": "Flip card",
+      "meaning": "한 카드의 앞면과 뒷면 사이에서 서로 다른 정보를 전환한다.",
+      "rule": "필수 정보가 hover나 모션에만 존재하지 않도록 한다.",
+      "relatedDemoIds": [
+        "card"
+      ],
+      "sources": [
+        "cards"
+      ]
+    },
+    {
+      "id": "stat-card",
+      "category": "cards",
+      "ko": "지표 카드",
+      "en": "Stat card / Metric card",
+      "meaning": "핵심 숫자와 단위·기간·비교값을 표시한다.",
+      "rule": "많은 수치를 모두 카드화하지 말고 비교에는 표·차트를 사용한다.",
+      "relatedDemoIds": [
+        "metric"
+      ],
+      "sources": [
+        "cards"
+      ]
+    },
+    {
+      "id": "selectable-card",
+      "category": "cards",
+      "ko": "선택 카드",
+      "en": "Selectable card",
+      "meaning": "카드 전체 또는 명시적인 컨트롤을 통해 옵션을 고른다.",
+      "rule": "선택 가능한 개수, 선택 여부, 키보드 동작을 명확하게 한다.",
+      "relatedDemoIds": [
+        "card",
+        "radio",
+        "checkbox"
+      ],
+      "sources": [
+        "cards"
+      ]
+    },
+    {
+      "id": "first-use-state",
+      "category": "screen-states",
+      "ko": "처음 사용 상태",
+      "en": "First-use state",
+      "meaning": "아직 시작하지 않은 사용자가 첫 행동을 선택하게 한다.",
+      "rule": "하나의 명확한 시작 행동과 필요한 최소 설명을 제공한다.",
+      "relatedDemoIds": [
+        "empty"
+      ],
+      "sources": [
+        "states"
+      ]
+    },
+    {
+      "id": "loading-state",
+      "category": "screen-states",
+      "ko": "불러오는 상태",
+      "en": "Loading state",
+      "meaning": "데이터 요청이나 작업의 진행을 보여준다.",
+      "rule": "기존 콘텐츠를 유지할지 스켈레톤으로 대체할지 결정하고 중복 요청을 막는다.",
+      "relatedDemoIds": [
+        "spinner",
+        "skeleton"
+      ],
+      "sources": [
+        "states"
+      ]
+    },
+    {
+      "id": "partial-state",
+      "category": "screen-states",
+      "ko": "부분 로딩 상태",
+      "en": "Partial loading",
+      "meaning": "사용 가능한 일부 정보는 먼저 보여주고 나머지는 상태를 분리한다.",
+      "rule": "부분 오류와 전체 오류를 구분하고 완료된 영역의 조작을 보존한다.",
+      "relatedDemoIds": [
+        "skeleton",
+        "error-state"
+      ],
+      "sources": [
+        "states"
+      ]
+    },
+    {
+      "id": "empty-state",
+      "category": "screen-states",
+      "ko": "빈 상태",
+      "en": "Empty state",
+      "meaning": "목록에 항목이 없거나 조건에 맞는 결과가 없음을 알린다.",
+      "rule": "첫 사용·검색 결과 없음·권한 없음·오류를 서로 다른 메시지로 구분한다.",
+      "relatedDemoIds": [
+        "empty"
+      ],
+      "sources": [
+        "states"
+      ]
+    },
+    {
+      "id": "error-state",
+      "category": "screen-states",
+      "ko": "오류 상태",
+      "en": "Error state",
+      "meaning": "실패한 요청이나 작업과 복구 방법을 보여준다.",
+      "rule": "원인과 재시도·문의 등의 다음 행동을 제공하고 입력값은 보존한다.",
+      "relatedDemoIds": [
+        "error-state"
+      ],
+      "sources": [
+        "states"
+      ]
+    },
+    {
+      "id": "offline-state",
+      "category": "screen-states",
+      "ko": "오프라인 상태",
+      "en": "Offline state",
+      "meaning": "연결이 끊어진 상태와 사용 가능한 기능을 알린다.",
+      "rule": "캐시 여부와 동기화 재시도를 구분하며 저장 완료를 거짓 표시하지 않는다.",
+      "relatedDemoIds": [
+        "alert",
+        "error-state"
+      ],
+      "sources": [
+        "states"
+      ]
+    },
+    {
+      "id": "no-permission-state",
+      "category": "screen-states",
+      "ko": "권한 없음 상태",
+      "en": "No-permission state",
+      "meaning": "접근 권한이 부족한 상황을 표시한다.",
+      "rule": "데이터를 노출하지 않고 요청 가능한 권한 또는 이전 화면을 안내한다.",
+      "relatedDemoIds": [
+        "empty",
+        "alert"
+      ],
+      "sources": [
+        "states"
+      ]
+    },
+    {
+      "id": "success-state",
+      "category": "screen-states",
+      "ko": "성공 상태",
+      "en": "Success state",
+      "meaning": "작업이 실제 완료되었음을 보여준다.",
+      "rule": "짧은 피드백 또는 지속적인 결과 영역 중 결과의 중요도에 맞게 선택한다.",
+      "relatedDemoIds": [
+        "toast",
+        "alert"
+      ],
+      "sources": [
+        "states"
+      ]
+    },
+    {
+      "id": "update-required-state",
+      "category": "screen-states",
+      "ko": "업데이트 필요 상태",
+      "en": "Update-required state",
+      "meaning": "호환성 또는 버전 변경으로 갱신해야 함을 보여준다.",
+      "rule": "선택적 업데이트와 필수 업데이트를 구분하고 작업 손실을 방지한다.",
+      "relatedDemoIds": [
+        "alert",
+        "dialog"
+      ],
+      "sources": [
+        "states"
+      ]
+    },
+    {
+      "id": "padding",
+      "category": "spacing",
+      "ko": "패딩",
+      "en": "Padding",
+      "meaning": "요소 경계 안쪽의 내용 여백이다.",
+      "rule": "컴포넌트 밀도 토큰을 사용하고 동일 역할에 일관된 값을 쓴다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "spacing"
+      ]
+    },
+    {
+      "id": "margin",
+      "category": "spacing",
+      "ko": "마진",
+      "en": "Margin",
+      "meaning": "요소의 경계 바깥에 만드는 간격이다.",
+      "rule": "부모 레이아웃의 gap과 중복 적용되지 않게 한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "spacing"
+      ]
+    },
+    {
+      "id": "gutter",
+      "category": "spacing",
+      "ko": "거터",
+      "en": "Gutter",
+      "meaning": "그리드 열 또는 주요 레이아웃 사이의 간격이다.",
+      "rule": "브레이크포인트에 따른 열 수와 함께 결정한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "spacing"
+      ]
+    },
+    {
+      "id": "line-height",
+      "category": "spacing",
+      "ko": "행간",
+      "en": "Line height",
+      "meaning": "연속된 텍스트 줄의 수직 간격이다.",
+      "rule": "한국어·영문 혼합 본문, 짧은 라벨, 코드에 맞는 역할별 값을 사용한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "spacing"
+      ]
+    },
+    {
+      "id": "letter-spacing",
+      "category": "spacing",
+      "ko": "자간",
+      "en": "Letter spacing",
+      "meaning": "문자 사이의 간격을 조정한다.",
+      "rule": "본문에서 과도한 조정으로 가독성을 해치지 않는다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "spacing"
+      ]
+    },
+    {
+      "id": "section-spacing",
+      "category": "spacing",
+      "ko": "섹션 간격",
+      "en": "Section spacing",
+      "meaning": "독립적인 내용 그룹 사이의 수직 간격이다.",
+      "rule": "관련성이 가까운 요소보다 그룹 사이 간격을 크게 해 계층을 전달한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "spacing"
+      ]
+    },
+    {
+      "id": "container-width",
+      "category": "spacing",
+      "ko": "컨테이너 너비",
+      "en": "Container width",
+      "meaning": "내용 영역의 최대 또는 유동 너비다.",
+      "rule": "본문 읽기 폭과 운영 테이블의 필요 폭을 분리한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "spacing"
+      ]
+    },
+    {
+      "id": "safe-area",
+      "category": "spacing",
+      "ko": "세이프 에어리어",
+      "en": "Safe area",
+      "meaning": "화면 시스템 UI나 기기 모서리로 가려지지 않는 영역이다.",
+      "rule": "고정 하단 행동과 모바일 입력 요소가 안전 영역을 침범하지 않게 한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "spacing"
+      ]
+    },
+    {
+      "id": "touch-target",
+      "category": "spacing",
+      "ko": "터치 영역",
+      "en": "Touch target",
+      "meaning": "손가락 또는 포인터가 실제로 작동시키는 영역이다.",
+      "rule": "그림 크기와 클릭 영역을 구분하고 대상 프로젝트의 접근성 기준을 충족한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "spacing"
+      ]
+    },
+    {
+      "id": "switch",
+      "category": "controls",
+      "ko": "스위치 / 토글",
+      "en": "Switch / Toggle",
+      "meaning": "켜짐과 꺼짐의 이진 상태를 직접 전환한다.",
+      "rule": "즉시 적용되는 설정에 사용하고 처리 실패 시 이전값을 복원한다.",
+      "relatedDemoIds": [
+        "switch"
+      ],
+      "sources": [
+        "distinctions",
+        "article"
+      ]
+    },
+    {
+      "id": "checkbox",
+      "category": "controls",
+      "ko": "체크박스",
+      "en": "Checkbox",
+      "meaning": "독립적인 동의 또는 복수 항목의 선택 여부를 표시한다.",
+      "rule": "선택과 미선택 및 필요할 때 부분 선택 상태를 제공한다.",
+      "relatedDemoIds": [
+        "checkbox"
+      ],
+      "sources": [
+        "distinctions",
+        "comparisons"
+      ]
+    },
+    {
+      "id": "radio-group",
+      "category": "controls",
+      "ko": "라디오 그룹",
+      "en": "Radio group",
+      "meaning": "한 그룹에서 하나만 선택한다.",
+      "rule": "선택지와 그룹 라벨을 제공하고 화살표 키 탐색을 지원한다.",
+      "relatedDemoIds": [
+        "radio"
+      ],
+      "sources": [
+        "distinctions",
+        "comparisons"
+      ]
+    },
+    {
+      "id": "tabs",
+      "category": "controls",
+      "ko": "탭",
+      "en": "Tabs",
+      "meaning": "관련 콘텐츠 패널 사이를 전환한다.",
+      "rule": "탭과 패널의 관계, 선택 상태 및 키보드 이동을 정의한다.",
+      "relatedDemoIds": [
+        "tabs"
+      ],
+      "sources": [
+        "distinctions"
+      ]
+    },
+    {
+      "id": "segmented-control",
+      "category": "controls",
+      "ko": "세그먼티드 컨트롤",
+      "en": "Segmented control",
+      "meaning": "작은 옵션 집합에서 모드나 보기 방식을 바꾼다.",
+      "rule": "단일 선택인지 다중 선택인지 명시하고 탭 패널과 혼동하지 않는다.",
+      "relatedDemoIds": [
+        "radio",
+        "tabs"
+      ],
+      "sources": [
+        "distinctions",
+        "comparisons"
+      ]
+    },
+    {
+      "id": "numeric-stepper",
+      "category": "controls",
+      "ko": "숫자 스테퍼",
+      "en": "Numeric stepper",
+      "meaning": "증가·감소 버튼으로 값을 정해진 간격만큼 변경한다.",
+      "rule": "최소·최대·증감 단위와 직접 입력 가능 여부를 정의한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "distinctions",
+        "comparisons"
+      ]
+    },
+    {
+      "id": "slider",
+      "category": "controls",
+      "ko": "슬라이더",
+      "en": "Slider",
+      "meaning": "범위 안에서 위치를 이동해 수치를 선택한다.",
+      "rule": "현재 값, 범위·단위와 키보드 조작을 제공한다.",
+      "relatedDemoIds": [
+        "slider"
+      ],
+      "sources": [
+        "distinctions",
+        "comparisons"
+      ]
+    },
+    {
+      "id": "text-button",
+      "category": "controls",
+      "ko": "텍스트 버튼",
+      "en": "Text button",
+      "meaning": "글자 자체가 행동임을 전달하는 낮은 강조의 버튼이다.",
+      "rule": "페이지 이동은 링크, 작업 실행은 버튼의 의미를 사용한다.",
+      "relatedDemoIds": [
+        "button"
+      ],
+      "sources": [
+        "comparisons"
+      ]
+    },
+    {
+      "id": "icon-button",
+      "category": "controls",
+      "ko": "아이콘 버튼",
+      "en": "Icon button",
+      "meaning": "아이콘만으로 빠른 행동을 제공한다.",
+      "rule": "접근 가능한 이름과 명확한 포커스·터치 영역을 반드시 제공한다.",
+      "relatedDemoIds": [
+        "button"
+      ],
+      "sources": [
+        "comparisons"
+      ]
+    },
+    {
+      "id": "wheel-picker",
+      "category": "controls",
+      "ko": "휠 피커",
+      "en": "Wheel picker",
+      "meaning": "회전 또는 스크롤되는 선택 휠에서 값을 고른다.",
+      "rule": "긴 선택이나 정밀 수치에는 직접 입력 또는 키보드 대안을 검토한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "article"
+      ]
+    },
+    {
+      "id": "scrollbar",
+      "category": "controls",
+      "ko": "스크롤바",
+      "en": "Scrollbar",
+      "meaning": "스크롤 영역의 현재 위치와 이동 가능한 범위를 표시한다.",
+      "rule": "숨김으로 인해 스크롤 가능성이 사라지지 않게 하고 네이티브 동작을 존중한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "comparisons"
+      ]
+    },
+    {
+      "id": "drag-handle",
+      "category": "controls",
+      "ko": "드래그 핸들",
+      "en": "Drag handle",
+      "meaning": "드래그로 영역 크기·정렬·위치를 조정하는 잡는 부분이다.",
+      "rule": "드래그 불가능한 사용자를 위한 키보드나 버튼 대안을 마련한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "comparisons"
+      ]
+    },
+    {
+      "id": "popup",
+      "category": "overlays-feedback",
+      "ko": "팝업",
+      "en": "Popup",
+      "meaning": "화면 위에 나타나는 작은 창을 가리키는 넓은 표현이다.",
+      "rule": "이 이름으로만 구현 지시하지 말고 모달·팝오버·메뉴 등 구체적인 동작을 지정한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "popup"
+      ]
+    },
+    {
+      "id": "modal-dialog",
+      "category": "overlays-feedback",
+      "ko": "모달 다이얼로그",
+      "en": "Modal dialog",
+      "meaning": "현재 작업을 일시 중단하고 확인이나 입력에 집중시키는 대화상자다.",
+      "rule": "배경 상호작용을 차단하고 초점 이동·가두기·복원 및 닫기 동작을 제공한다.",
+      "relatedDemoIds": [
+        "dialog"
+      ],
+      "sources": [
+        "popup",
+        "distinctions",
+        "article"
+      ]
+    },
+    {
+      "id": "bottom-sheet",
+      "category": "overlays-feedback",
+      "ko": "바텀시트",
+      "en": "Bottom sheet",
+      "meaning": "화면 아래에서 나타나는 작업 또는 정보 패널이다.",
+      "rule": "모달 여부, 높이, 닫기 및 모바일 안전 영역을 명시한다.",
+      "relatedDemoIds": [
+        "drawer",
+        "dialog"
+      ],
+      "sources": [
+        "distinctions",
+        "article"
+      ]
+    },
+    {
+      "id": "full-screen",
+      "category": "overlays-feedback",
+      "ko": "전체 화면",
+      "en": "Full-screen view",
+      "meaning": "기존 화면을 크게 확장하거나 전용 화면으로 전환한다.",
+      "rule": "뒤로 가기·취소·복귀 경로를 제공하고 배경 차단이 필요한지 결정한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "comparisons"
+      ]
+    },
+    {
+      "id": "toast",
+      "category": "overlays-feedback",
+      "ko": "토스트",
+      "en": "Toast",
+      "meaning": "작업 흐름을 유지하며 잠시 결과를 알리는 메시지다.",
+      "rule": "중요한 오류나 복구 동작을 사라지는 메시지에만 의존하지 않는다.",
+      "relatedDemoIds": [
+        "toast"
+      ],
+      "sources": [
+        "distinctions",
+        "article"
+      ]
+    },
+    {
+      "id": "snackbar",
+      "category": "overlays-feedback",
+      "ko": "스낵바",
+      "en": "Snackbar",
+      "meaning": "짧은 메시지와 실행 가능한 보조 동작을 제공하는 피드백 패턴이다.",
+      "rule": "되돌리기 등 필요한 동작과 표시 시간, 키보드 접근성을 함께 지정한다.",
+      "relatedDemoIds": [
+        "toast"
+      ],
+      "sources": [
+        "distinctions",
+        "article"
+      ]
+    },
+    {
+      "id": "banner",
+      "category": "overlays-feedback",
+      "ko": "배너",
+      "en": "Banner",
+      "meaning": "화면 또는 특정 영역의 상단 등 일정한 자리에 보이는 안내다.",
+      "rule": "지속적으로 알아야 하는 상태에 사용하고 모든 배너를 긴급 alert로 만들지 않는다.",
+      "relatedDemoIds": [
+        "alert"
+      ],
+      "sources": [
+        "article"
+      ]
+    },
+    {
+      "id": "tooltip",
+      "category": "overlays-feedback",
+      "ko": "툴팁",
+      "en": "Tooltip",
+      "meaning": "요소의 의미를 짧게 설명하는 비대화형 보조 정보다.",
+      "rule": "hover와 키보드 focus를 지원하고 내부에 버튼이나 폼을 넣지 않는다.",
+      "relatedDemoIds": [
+        "tooltip"
+      ],
+      "sources": [
+        "distinctions"
+      ]
+    },
+    {
+      "id": "popover",
+      "category": "overlays-feedback",
+      "ko": "팝오버",
+      "en": "Popover",
+      "meaning": "트리거 근처에서 추가 정보나 작은 상호작용을 제공한다.",
+      "rule": "트리거 위치·뷰포트 충돌·닫기·초점 규칙을 정의한다.",
+      "relatedDemoIds": [
+        "popover"
+      ],
+      "sources": [
+        "distinctions"
+      ]
+    },
+    {
+      "id": "card",
+      "category": "content",
+      "ko": "카드",
+      "en": "Card",
+      "meaning": "관련 정보를 묶은 독립적인 콘텐츠 단위다.",
+      "rule": "목록 행이나 단순 컨테이너를 무조건 카드로 바꾸지 않는다.",
+      "relatedDemoIds": [
+        "card"
+      ],
+      "sources": [
+        "comparisons"
+      ]
+    },
+    {
+      "id": "cell",
+      "category": "content",
+      "ko": "셀",
+      "en": "Cell",
+      "meaning": "표·그리드 또는 목록 안에서 하나의 항목이나 값을 구성하는 최소 영역이다.",
+      "rule": "표는 셀과 헤더 관계, 목록은 행 단위 의미를 유지한다.",
+      "relatedDemoIds": [
+        "data-table",
+        "list"
+      ],
+      "sources": [
+        "comparisons"
+      ]
+    },
+    {
+      "id": "chip",
+      "category": "content",
+      "ko": "칩",
+      "en": "Chip",
+      "meaning": "작은 정보 단위나 필터·선택을 나타낸다.",
+      "rule": "필터, 선택, 제거 등 동작이 있으면 버튼 의미와 상태를 부여한다.",
+      "relatedDemoIds": [
+        "badge",
+        "button"
+      ],
+      "sources": [
+        "distinctions",
+        "comparisons"
+      ]
+    },
+    {
+      "id": "tag",
+      "category": "content",
+      "ko": "태그",
+      "en": "Tag",
+      "meaning": "분류나 속성처럼 내용에 붙는 라벨이다.",
+      "rule": "정적 라벨과 클릭 가능한 분류를 구분하고 색만으로 의미를 전달하지 않는다.",
+      "relatedDemoIds": [
+        "badge"
+      ],
+      "sources": [
+        "comparisons"
+      ]
+    },
+    {
+      "id": "badge",
+      "category": "content",
+      "ko": "배지",
+      "en": "Badge",
+      "meaning": "상태, 중요도, 횟수 등을 짧게 표시한다.",
+      "rule": "정적인 배지는 불필요하게 포커스 가능한 버튼으로 만들지 않는다.",
+      "relatedDemoIds": [
+        "badge"
+      ],
+      "sources": [
+        "distinctions"
+      ]
+    },
+    {
+      "id": "notification-badge",
+      "category": "content",
+      "ko": "알림 배지",
+      "en": "Notification badge",
+      "meaning": "미확인 알림 등의 존재 또는 개수를 표시한다.",
+      "rule": "개수의 의미를 접근 가능한 이름으로 전달하고 읽음 상태와 동기화한다.",
+      "relatedDemoIds": [
+        "badge"
+      ],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "live-badge",
+      "category": "content",
+      "ko": "라이브 배지",
+      "en": "Live badge",
+      "meaning": "실시간 또는 현재 활성 상태를 강조한다.",
+      "rule": "실제 데이터 상태에 맞춰 표시하고 지속적인 점멸을 지양한다.",
+      "relatedDemoIds": [
+        "badge"
+      ],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "like-button",
+      "category": "content",
+      "ko": "좋아요 버튼",
+      "en": "Like button",
+      "meaning": "선호를 토글하는 이진 액션이다.",
+      "rule": "선택 여부와 처리 실패를 전달하고 실제 요청 결과와 동기화한다.",
+      "relatedDemoIds": [
+        "button"
+      ],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "bookmark",
+      "category": "content",
+      "ko": "북마크",
+      "en": "Bookmark",
+      "meaning": "나중에 참조할 객체를 저장하거나 해제한다.",
+      "rule": "저장됨·해제됨 상태와 저장 위치를 분명히 한다.",
+      "relatedDemoIds": [
+        "button"
+      ],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "star-rating",
+      "category": "content",
+      "ko": "별점",
+      "en": "Star rating",
+      "meaning": "정해진 척도의 평가 값을 선택하거나 표시한다.",
+      "rule": "읽기 전용 평균과 편집 가능한 입력을 구분하고 텍스트 점수를 제공한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "spinner",
+      "category": "motion-progress",
+      "ko": "스피너",
+      "en": "Spinner",
+      "meaning": "예상 완료 시점을 모를 때 대기 중임을 나타낸다.",
+      "rule": "상태 설명을 읽을 수 있게 하고 감소된 모션 설정을 존중한다.",
+      "relatedDemoIds": [
+        "spinner"
+      ],
+      "sources": [
+        "motion",
+        "distinctions",
+        "comparisons"
+      ]
+    },
+    {
+      "id": "skeleton",
+      "category": "motion-progress",
+      "ko": "스켈레톤",
+      "en": "Skeleton",
+      "meaning": "로드될 콘텐츠의 구조를 임시 자리로 표시한다.",
+      "rule": "실제 레이아웃을 예고하며 완성된 데이터로 오인하지 않게 한다.",
+      "relatedDemoIds": [
+        "skeleton"
+      ],
+      "sources": [
+        "motion",
+        "distinctions",
+        "comparisons",
+        "article"
+      ]
+    },
+    {
+      "id": "shimmer",
+      "category": "motion-progress",
+      "ko": "시머",
+      "en": "Shimmer",
+      "meaning": "플레이스홀더를 따라 빛이 이동하는 로드 효과다.",
+      "rule": "필수 정보가 아니므로 reduced-motion에서는 정적 형태로 전환한다.",
+      "relatedDemoIds": [
+        "skeleton"
+      ],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "pulse",
+      "category": "motion-progress",
+      "ko": "펄스",
+      "en": "Pulse",
+      "meaning": "강조 또는 대기 중인 요소의 시각적 강도가 주기적으로 변화한다.",
+      "rule": "의미 전달을 위해 점멸만 사용하지 않고 움직임을 최소화한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "pull-to-refresh",
+      "category": "motion-progress",
+      "ko": "당겨서 새로고침",
+      "en": "Pull-to-refresh",
+      "meaning": "스크롤 시작점에서 아래로 당겨 내용을 갱신한다.",
+      "rule": "키보드와 데스크톱의 명시적 새로고침 대안과 실제 작업 상태를 제공한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "typing-indicator",
+      "category": "motion-progress",
+      "ko": "타이핑 인디케이터",
+      "en": "Typing indicator",
+      "meaning": "상대나 시스템이 응답을 작성 중임을 표시한다.",
+      "rule": "실제 응답 완료와 구분하고 보조 기술에 과도한 반복 알림을 피한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "dot-loading",
+      "category": "motion-progress",
+      "ko": "점 로딩",
+      "en": "Dot loading",
+      "meaning": "여러 점의 순환 또는 변화로 진행 중임을 암시한다.",
+      "rule": "짧은 대기에 사용하고 읽을 수 있는 상태 텍스트를 별도로 제공한다.",
+      "relatedDemoIds": [
+        "spinner"
+      ],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "progress-bar",
+      "category": "motion-progress",
+      "ko": "진행 바",
+      "en": "Progress bar",
+      "meaning": "측정 가능한 완료 정도를 막대 형태로 표시한다.",
+      "rule": "실제 완료율만 사용하고 불확정 진행에는 거짓 백분율을 표시하지 않는다.",
+      "relatedDemoIds": [
+        "progress"
+      ],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "indeterminate-progress",
+      "category": "motion-progress",
+      "ko": "불확정 진행",
+      "en": "Indeterminate progress",
+      "meaning": "완료율을 알 수 없지만 작업이 계속되는 상태를 표시한다.",
+      "rule": "측정 가능해졌을 때 실제 값으로 전환하고 취소 여부를 안내한다.",
+      "relatedDemoIds": [
+        "progress",
+        "spinner"
+      ],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "step-indicator",
+      "category": "motion-progress",
+      "ko": "단계 인디케이터",
+      "en": "Step indicator / Workflow stepper",
+      "meaning": "여러 절차 중 완료·현재·예정 단계를 보여준다.",
+      "rule": "숫자 스테퍼와 구분하고 완료와 이동 가능 여부를 명시한다.",
+      "relatedDemoIds": [
+        "stepper"
+      ],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "circular-progress",
+      "category": "motion-progress",
+      "ko": "원형 진행률",
+      "en": "Circular progress",
+      "meaning": "원형 궤적과 수치로 진행 정도를 나타낸다.",
+      "rule": "백분율·단위를 글자로도 제공한다.",
+      "relatedDemoIds": [
+        "circular-progress"
+      ],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "scroll-progress",
+      "category": "motion-progress",
+      "ko": "스크롤 진행률",
+      "en": "Scroll progress",
+      "meaning": "현재 콘텐츠의 읽기 또는 스크롤 위치를 표시한다.",
+      "rule": "작업 완료율과 혼동하지 않도록 하고 읽기에는 부가 정보로 사용한다.",
+      "relatedDemoIds": [
+        "progress"
+      ],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "button-loading",
+      "category": "motion-progress",
+      "ko": "버튼 로딩",
+      "en": "Button loading",
+      "meaning": "버튼에서 시작한 비동기 행동의 처리 중 상태를 나타낸다.",
+      "rule": "너비 안정성·중복 제출 방지·실패 복구·명확한 상태명을 지킨다.",
+      "relatedDemoIds": [
+        "button",
+        "spinner"
+      ],
+      "sources": [
+        "motion"
+      ]
+    },
+    {
+      "id": "confetti",
+      "category": "motion-progress",
+      "ko": "컨페티",
+      "en": "Confetti",
+      "meaning": "특별한 성공 순간을 축하하는 일회성 장식 효과다.",
+      "rule": "업무 흐름을 방해하지 않으며 reduced-motion에서 생략한다.",
+      "relatedDemoIds": [],
+      "sources": [
+        "motion"
+      ]
+    }
+  ]
+}

@@ -17,6 +17,8 @@
     "src/studio/ComponentPanel.tsx",
     "src/studio/ConceptPanel.tsx",
     "src/studio/context.tsx",
+    "src/studio/DashboardLayoutPanel.tsx",
+    "src/studio/DashboardSummary.tsx",
     "src/studio/data.ts",
     "src/studio/DemoBoundary.tsx",
     "src/studio/ExportDialog.tsx",
@@ -102,42 +104,42 @@
     "data/icon-parts/system-extra.js",
     "data/icon-parts/system.js"
   ],
-  "sourceHash": "55721558af82b3ac2a99a14c3df0d23a35e31f71b1e0b420b00cd78d8ca11835",
+  "sourceHash": "57c3c4426788afcc6dcc4b837daded918f7d665c5d54b4475c6cd9f342350a45",
   "screenshots": [
     {
       "path": "studio-overview-light.png",
       "width": 1440,
       "height": 980,
-      "bytes": 136528,
-      "sha256": "27a94c18902520c3f79ce4c9eead692f3f785aaafd2989fc673e53e8a9189b87"
+      "bytes": 136573,
+      "sha256": "4d39f7267958b0a0cdcf3227dc660a69d7d5d5847e4b302091c19c9787b94c27"
     },
     {
       "path": "studio-overview-dark.png",
       "width": 1440,
       "height": 980,
-      "bytes": 136465,
-      "sha256": "ec2d1a981d884c4296462cea5967cf8c2c8f3b07e862760b1b14c15b69935152"
+      "bytes": 136588,
+      "sha256": "f227eba20a34c069debcd61e7e2698b9e6fa0efffa4669bb32e7870b6577dd56"
     },
     {
       "path": "studio-fonts-desktop.png",
       "width": 1440,
       "height": 980,
-      "bytes": 92438,
-      "sha256": "bebb17deae04c3d2a2147710cb92afee6651d4848139aabad508622b35e0ef16"
+      "bytes": 92667,
+      "sha256": "3a82ec39f8d8241c9fd99a1eae27603dea6fd695f677afdb05625cc09a483db6"
     },
     {
       "path": "studio-statistics-desktop.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 151307,
-      "sha256": "36d1dc093c2449e22eb951ad3f91aa6709d4c2cd44b0f69b3e1ef558a538547d"
+      "bytes": 152944,
+      "sha256": "ca8e6c6a872717a76ca749426e6398f0a185ea077a04d17e5f6a4219952ccd83"
     },
     {
       "path": "studio-statistics-heatmap.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 175430,
-      "sha256": "4546835b19866e1d9058bafea1550e1b1db60f8ab38346fc2574b35b8a1cf906"
+      "bytes": 176077,
+      "sha256": "516fd989902da789beca5a545d5bd9e6b2c122f3d218c7a516754c4dadf2396f"
     },
     {
       "path": "studio-statistics-mobile.png",
@@ -147,32 +149,53 @@
       "sha256": "4e807ea449536dbbb4b004aae05ddb52d2df99e6a90dafa134ad6ee5092e7793"
     },
     {
+      "path": "studio-kpi-layouts-gallery.png",
+      "width": 1440,
+      "height": 1100,
+      "bytes": 226159,
+      "sha256": "ac483bdb890e33f7d28662b356198bf263193c8ccfd915dea2efe4a5e42826f3"
+    },
+    {
+      "path": "studio-kpi-layouts-distribution.png",
+      "width": 1440,
+      "height": 1100,
+      "bytes": 132249,
+      "sha256": "43726b8c6a8e5349a0a81ae5ee6d1e68db3f53175e9c72e37f43288afbb18110"
+    },
+    {
+      "path": "studio-kpi-layouts-mobile.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 48664,
+      "sha256": "4cb63cce2e1c965981cffb8f36d9937155af39652864d19dc7b6f7e14ae0fdda"
+    },
+    {
       "path": "studio-navigation-desktop.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 121934,
-      "sha256": "2792dba85c9eef5ad56de5cbf95931be1863bf5a61103354d0634551623c2961"
+      "bytes": 123676,
+      "sha256": "5ae1f38bdd14854f523f7d3c71121fd3d8117aed0ef9431a1601f4bc8e69da7b"
     },
     {
       "path": "studio-navigation-mobile.png",
       "width": 390,
       "height": 844,
-      "bytes": 40860,
-      "sha256": "f8fdd0bf2517578cf2c5c9f092491788183719fdb7485b39e8bd222189de7f2d"
+      "bytes": 42579,
+      "sha256": "3c19c6be62497a2a4d23f6013635545778a3ad99fd6b12d1ddbf93fce5721184"
     },
     {
       "path": "studio-mobile-light.png",
       "width": 390,
       "height": 844,
-      "bytes": 41988,
-      "sha256": "78129778db505f1af5de296be0fe4341497f215331716f14f8b8cfc9b58bddc6"
+      "bytes": 43667,
+      "sha256": "1cd3dd0502cb4876e6da196278be8202d18a235290ff6cfa58d096c64916c2e4"
     },
     {
       "path": "studio-mobile-dark.png",
       "width": 390,
       "height": 844,
-      "bytes": 41776,
-      "sha256": "dddf442b5fcad7720c4946c0e5785018fe6fe5bb3df862855b6ba98a0da0ee81"
+      "bytes": 43500,
+      "sha256": "6eb358a96413c6548beb15830baf9a73a0c6b1abe842f4580202d0050057db57"
     },
     {
       "path": "icon-studio-desktop.png",
@@ -276,15 +299,15 @@
       "path": "studio-concepts-desktop.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 169002,
-      "sha256": "5a5b99bf5a2b1fa9ec8dc27346604677940d1b2a6366c964b0ea8092e1cb69d7"
+      "bytes": 170878,
+      "sha256": "d41f185854a437f74aee4a2198d2ea0fdb8ace57f773d6d8ab2b810b3da8ca20"
     },
     {
       "path": "studio-toast-desktop.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 198601,
-      "sha256": "e3aa0944e5d6a8b955c9846de665459b4d6d72f560659585086c3acff94ea232"
+      "bytes": 197731,
+      "sha256": "2b72a6518ec51a5e8e67af3372f586aafa0e99d302a3c1e947d59435883fc3c3"
     },
     {
       "path": "studio-popover-mobile.png",
@@ -297,50 +320,50 @@
       "path": "studio-library-base-ui.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 183051,
-      "sha256": "59ece7158cf63460cdc330cb2f9025065798a67a1c2ad43b585b130a365782c2"
+      "bytes": 183235,
+      "sha256": "dfffedbb272a67ab81a872b97f99407ceefb337adc63c31d295d9e35dd23839d"
     },
     {
       "path": "studio-library-radix.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 161456,
-      "sha256": "241943873a6f02d63555c6d6bee6d4c492dbe5f18d88298033a6937ce5f0f8f9"
+      "bytes": 161625,
+      "sha256": "7fcfe165cb6dd2320763fdf7050657ebfb1c55bff1c187c08ac20aa20abbe3c8"
     },
     {
       "path": "studio-library-react-aria.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 160958,
-      "sha256": "11b0696aa4123c03d56243abeb430a782abef1a6118eeda53b08f0393f502959"
+      "bytes": 161123,
+      "sha256": "040c70afdd26de269e43bf294dd0cf8d803d7ba860a85da36017897c35e20b07"
     },
     {
       "path": "studio-library-mui.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 156681,
-      "sha256": "60dcb23e03bcfb3b5272d85c75921a1180ca789c37b773fb9eb164ebe511563d"
+      "bytes": 156813,
+      "sha256": "cd704b2e1937ba5e2a3e7301812b67a208878a759e23a14d505dd666fff7281c"
     },
     {
       "path": "studio-library-mantine.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 155078,
-      "sha256": "ddf04ecd7d9cdd6e7e2ed473950a08d6cba85eb9290face79318e84d53af5c60"
+      "bytes": 155339,
+      "sha256": "09510208620520a095899dc59b685483b1d159caf4146cffc2e097bd7708ace7"
     },
     {
       "path": "studio-library-metrics-light.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 180224,
-      "sha256": "9fd8957a3bcc5deac7b6539eb74baae5c9e803449dd90df09f0bd5a4c8af0eb2"
+      "bytes": 182394,
+      "sha256": "0fea79abb3507ea8daa27c1087579e9502bcb4e22939d97eaf727a8aef762718"
     },
     {
       "path": "studio-library-metrics-dark.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 199128,
-      "sha256": "79bb698318429403a8f3abc28efb23745ffbd5451a9d60c59af8cc470c28d02a"
+      "bytes": 200911,
+      "sha256": "e1fc1f3912c2e0e553e90d6db7f2bf00df1b25ffcabb481cdf23649e07758b00"
     },
     {
       "path": "studio-library-metrics-mobile.png",
@@ -353,8 +376,8 @@
       "path": "studio-export-desktop.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 187986,
-      "sha256": "2744b3931be8e66e689a62175499c0d24a0788594ae584cb0506ac85e8af9f1d"
+      "bytes": 190756,
+      "sha256": "513bee0c5f4c5736248635fe0a2b4d051cc96a61bc3bde0ae7b0c4dc34de05d0"
     },
     {
       "path": "studio-export-mobile.png",

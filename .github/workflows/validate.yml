@@ -65,6 +65,7 @@ jobs:
         run: |
           npm run test:studio
           npm run test:distributions
+          node scripts/check-dashboard-layouts.cjs
           node scripts/check-studio-flow.cjs
           node scripts/check-concept-discovery.cjs
           SKIP_CONCEPT_CAPTURES=1 node scripts/check-concept-visuals.cjs

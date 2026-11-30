@@ -15,7 +15,10 @@
     "src/core/types.ts",
     "src/studio/App.tsx",
     "src/studio/ComponentPanel.tsx",
+    "src/studio/ConceptPanel.tsx",
     "src/studio/context.tsx",
+    "src/studio/DashboardLayoutPanel.tsx",
+    "src/studio/DashboardSummary.tsx",
     "src/studio/data.ts",
     "src/studio/DemoBoundary.tsx",
     "src/studio/ExportDialog.tsx",
@@ -101,77 +104,98 @@
     "data/icon-parts/system-extra.js",
     "data/icon-parts/system.js"
   ],
-  "sourceHash": "2be59d7ce418621083ec47ca13b30a9ec55152798a44af3d15639aca5e0e6e96",
+  "sourceHash": "57c3c4426788afcc6dcc4b837daded918f7d665c5d54b4475c6cd9f342350a45",
   "screenshots": [
     {
       "path": "studio-overview-light.png",
       "width": 1440,
       "height": 980,
-      "bytes": 142866,
-      "sha256": "e7b8305c380801533193976ef2a5098c2d1f2e1687b2ea98928c4463458f1d78"
+      "bytes": 136573,
+      "sha256": "4d39f7267958b0a0cdcf3227dc660a69d7d5d5847e4b302091c19c9787b94c27"
     },
     {
       "path": "studio-overview-dark.png",
       "width": 1440,
       "height": 980,
-      "bytes": 143057,
-      "sha256": "e91332bd53f8ca0bb31608cb66c85e0a27295a3f38a32cffd8f3ea43be7daac9"
+      "bytes": 136588,
+      "sha256": "f227eba20a34c069debcd61e7e2698b9e6fa0efffa4669bb32e7870b6577dd56"
     },
     {
       "path": "studio-fonts-desktop.png",
       "width": 1440,
       "height": 980,
-      "bytes": 96568,
-      "sha256": "5b7f317a8aff7989fdd2d163a321f34f5cdc8138ba56476510035b7f565fd9c5"
+      "bytes": 92667,
+      "sha256": "3a82ec39f8d8241c9fd99a1eae27603dea6fd695f677afdb05625cc09a483db6"
     },
     {
       "path": "studio-statistics-desktop.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 159239,
-      "sha256": "89f49c7e354abaccba385008ad0878a5733c4b23427e3fd89b229d5e3da43da2"
+      "bytes": 152944,
+      "sha256": "ca8e6c6a872717a76ca749426e6398f0a185ea077a04d17e5f6a4219952ccd83"
     },
     {
       "path": "studio-statistics-heatmap.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 180982,
-      "sha256": "b8cf385157d6d6a21503d97c4fd30019f2fa01a1432bce783481ebc01b3c096b"
+      "bytes": 176077,
+      "sha256": "516fd989902da789beca5a545d5bd9e6b2c122f3d218c7a516754c4dadf2396f"
     },
     {
       "path": "studio-statistics-mobile.png",
       "width": 390,
       "height": 844,
-      "bytes": 35361,
-      "sha256": "b6385770a8aa88ef5ed6935a3166a82fdf8ac7464faccbfd79eaf0137a68a75f"
+      "bytes": 34811,
+      "sha256": "4e807ea449536dbbb4b004aae05ddb52d2df99e6a90dafa134ad6ee5092e7793"
+    },
+    {
+      "path": "studio-kpi-layouts-gallery.png",
+      "width": 1440,
+      "height": 1100,
+      "bytes": 226159,
+      "sha256": "ac483bdb890e33f7d28662b356198bf263193c8ccfd915dea2efe4a5e42826f3"
+    },
+    {
+      "path": "studio-kpi-layouts-distribution.png",
+      "width": 1440,
+      "height": 1100,
+      "bytes": 132249,
+      "sha256": "43726b8c6a8e5349a0a81ae5ee6d1e68db3f53175e9c72e37f43288afbb18110"
+    },
+    {
+      "path": "studio-kpi-layouts-mobile.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 48664,
+      "sha256": "4cb63cce2e1c965981cffb8f36d9937155af39652864d19dc7b6f7e14ae0fdda"
     },
     {
       "path": "studio-navigation-desktop.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 124711,
-      "sha256": "4dc7ae447e0b33f933d2ed5027afbefb222753115c4109dde945c73461c59d84"
+      "bytes": 123676,
+      "sha256": "5ae1f38bdd14854f523f7d3c71121fd3d8117aed0ef9431a1601f4bc8e69da7b"
     },
     {
       "path": "studio-navigation-mobile.png",
       "width": 390,
       "height": 844,
-      "bytes": 42547,
-      "sha256": "9814c5cfac6bad6017298a93c50e7276c731509a2ac8a1b63babf811be482648"
+      "bytes": 42579,
+      "sha256": "3c19c6be62497a2a4d23f6013635545778a3ad99fd6b12d1ddbf93fce5721184"
     },
     {
       "path": "studio-mobile-light.png",
       "width": 390,
       "height": 844,
-      "bytes": 43661,
-      "sha256": "22f72c44bb517836e0bc9371cd88a4c73016de5ff6b8335c77a9868f54602b5d"
+      "bytes": 43667,
+      "sha256": "1cd3dd0502cb4876e6da196278be8202d18a235290ff6cfa58d096c64916c2e4"
     },
     {
       "path": "studio-mobile-dark.png",
       "width": 390,
       "height": 844,
-      "bytes": 43424,
-      "sha256": "cc01231bf44f32c1e418b93a2a06ed190be5655d50830726f76fe6bac01f96cf"
+      "bytes": 43500,
+      "sha256": "6eb358a96413c6548beb15830baf9a73a0c6b1abe842f4580202d0050057db57"
     },
     {
       "path": "icon-studio-desktop.png",
@@ -198,169 +222,169 @@
       "path": "agent-handoff-desktop.png",
       "width": 1460,
       "height": 990,
-      "bytes": 173271,
-      "sha256": "3a9eee88048d12fb811d59801f86983493be17c4f803681b911956050fe5c323"
+      "bytes": 172860,
+      "sha256": "2f2a4f0b6df4dd396182369380c0cbbe09ee6ad30a81c669db2588f8addf6fc5"
     },
     {
       "path": "agent-handoff-dark.png",
       "width": 1460,
       "height": 990,
-      "bytes": 159404,
-      "sha256": "5cb063e9aadfa23031e0017152b64480ba5cc1f4ac322daad58093c2eccae905"
+      "bytes": 159188,
+      "sha256": "e615bd40bd70bb6223a22db05c2ef51250e52d2351b8c7bb61a76fed05f9a248"
     },
     {
       "path": "agent-handoff-mobile.png",
       "width": 390,
-      "height": 3566,
-      "bytes": 194123,
-      "sha256": "b74a730c757b2b2aa35238cca59d965a5abcf933d325fe46292a2a612394d3e7"
+      "height": 3558,
+      "bytes": 193096,
+      "sha256": "a006182845d6cd0754192a9674df5a8c201dbfd2cd378bcc765ddf3fa7c9c8c3"
     },
     {
       "path": "agent-handoff-navigation.png",
       "width": 1460,
       "height": 990,
-      "bytes": 181299,
-      "sha256": "91f248ef09f9904a09e509fb097ecdaf60e5cd8198c03a821b119a9918502be6"
+      "bytes": 180790,
+      "sha256": "7ec8d1b4b8cf0290915c366853b225ce734cbafa4f808bac3b0ce8f8ec29072f"
     },
     {
       "path": "design-catalog-desktop.png",
       "width": 1440,
       "height": 1200,
-      "bytes": 156821,
-      "sha256": "92ac00ebc8be968491da6835434f559c610bba4af30f9c0eac559c6c01f19922"
+      "bytes": 154016,
+      "sha256": "cf6d46c543b074ea289a285b4c594d8efeab72ab644f3643865288abfb213712"
     },
     {
       "path": "design-catalog-components.png",
       "width": 1440,
       "height": 1200,
-      "bytes": 182800,
-      "sha256": "8d24de12a55a3c3f448fcabd616557dafb6a79fb9f26dc04ab72eb4a9a7a15c6"
+      "bytes": 181347,
+      "sha256": "7ec54483a1300f581dd4eef4b829b1b6b72586c9f07e97429b4f8b39282a54eb"
     },
     {
       "path": "design-catalog-detail.png",
       "width": 1440,
       "height": 1200,
-      "bytes": 158722,
-      "sha256": "e41367a2265d367b092f5f6cd2741f3a8c725b789f3a43c6afd01525a1cd8dc4"
+      "bytes": 154226,
+      "sha256": "24501cea42d67e8c7536deb37d25d9e9503b0c09fa43022f1741852dc2befc4b"
     },
     {
       "path": "design-catalog-layout.png",
       "width": 1440,
       "height": 1200,
-      "bytes": 113856,
-      "sha256": "304132d95f2eac828ee6270800dedeb75487a34729cbfb8e082a52aa452023cb"
+      "bytes": 113592,
+      "sha256": "854a2f0782f8f3731d1fadbeb78ff87600b8a8b40fbb5c61011bb05e7c6b0488"
     },
     {
       "path": "design-catalog-motion.png",
       "width": 1440,
       "height": 1200,
-      "bytes": 91301,
-      "sha256": "0d99da52091e5518714eecf864f37bca9ec3849e9026e0691ef67e611abb6ee3"
+      "bytes": 91287,
+      "sha256": "cb4b7ab473bbac4446bb0d36c120b72705617daa48a7ddd167a1d763b2ac922c"
     },
     {
       "path": "design-catalog-ui-dark.png",
       "width": 1440,
       "height": 1200,
-      "bytes": 157453,
-      "sha256": "34e50f0ac29fefad6bbd30005ebeeb0d7b47b6ee239b3fefe60597e00ef6ec02"
+      "bytes": 154646,
+      "sha256": "36c3ff5858fc0bdc21c48c58685210f1a77f2fbb5f1c7cb0e763e28989b547eb"
     },
     {
       "path": "design-catalog-mobile.png",
       "width": 390,
-      "height": 19749,
-      "bytes": 1222511,
-      "sha256": "a694c7037bcf545686c063082954e20cf76d20c94fa42299eaa99fcf76ecc97f"
+      "height": 22589,
+      "bytes": 1379726,
+      "sha256": "404b59ae455347d2271b726e161bffe1a1d37a48ee220d978d609ab778965d73"
     },
     {
       "path": "studio-concepts-desktop.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 189483,
-      "sha256": "236b2f8f55141d2b359292cb81631b2d4c8c820698bf7d94ef39e3b0d8ff4774"
+      "bytes": 170878,
+      "sha256": "d41f185854a437f74aee4a2198d2ea0fdb8ace57f773d6d8ab2b810b3da8ca20"
     },
     {
       "path": "studio-toast-desktop.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 203158,
-      "sha256": "4b23460931c3c0a760e14b8e887c66c1d6157462874708bab1b28c86a806559a"
+      "bytes": 197731,
+      "sha256": "2b72a6518ec51a5e8e67af3372f586aafa0e99d302a3c1e947d59435883fc3c3"
     },
     {
       "path": "studio-popover-mobile.png",
       "width": 390,
       "height": 1000,
-      "bytes": 63971,
-      "sha256": "c17eb3fc72e1b45c367f959a82b59643ebd601703a97f87b14e377af8e308c9c"
+      "bytes": 66883,
+      "sha256": "7ea1424bea588a9fed53c020e2dac23b1f6a3001c19a60800e549fc6fcad4463"
     },
     {
       "path": "studio-library-base-ui.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 183685,
-      "sha256": "a18276b06fde4a8696f5c3c876d2aaec580ef52521c00b54d3fb16a6ec1c5a5d"
+      "bytes": 183235,
+      "sha256": "dfffedbb272a67ab81a872b97f99407ceefb337adc63c31d295d9e35dd23839d"
     },
     {
       "path": "studio-library-radix.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 162164,
-      "sha256": "f8d1e4b4343eb67b421e81266ed73e97d9f4d5549a1e14cfe18b12f144ce1bf6"
+      "bytes": 161625,
+      "sha256": "7fcfe165cb6dd2320763fdf7050657ebfb1c55bff1c187c08ac20aa20abbe3c8"
     },
     {
       "path": "studio-library-react-aria.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 161519,
-      "sha256": "bbd63eb109e67ec2d24a62cab0f79f06d18e9af01b0fb4ceb72279838dd6b83c"
+      "bytes": 161123,
+      "sha256": "040c70afdd26de269e43bf294dd0cf8d803d7ba860a85da36017897c35e20b07"
     },
     {
       "path": "studio-library-mui.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 157397,
-      "sha256": "be6dc4f1b7ebd5540c11a179c32e0fb13061dd2808fb4350ff2b75070f2e781d"
+      "bytes": 156813,
+      "sha256": "cd704b2e1937ba5e2a3e7301812b67a208878a759e23a14d505dd666fff7281c"
     },
     {
       "path": "studio-library-mantine.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 155675,
-      "sha256": "43c9e0fdbaf2aec68d73735af057f408fdd498062c9d3f7509385d2243de5f81"
+      "bytes": 155339,
+      "sha256": "09510208620520a095899dc59b685483b1d159caf4146cffc2e097bd7708ace7"
     },
     {
       "path": "studio-library-metrics-light.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 181935,
-      "sha256": "aaeeef0a4df288e2609a1e26f955797ad2a0bc7b6397059921b7d77d746a7762"
+      "bytes": 182394,
+      "sha256": "0fea79abb3507ea8daa27c1087579e9502bcb4e22939d97eaf727a8aef762718"
     },
     {
       "path": "studio-library-metrics-dark.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 200926,
-      "sha256": "6bb394bc98246d772639d1cfc3b923604c7a44aff084a3d1848edd862d0fd510"
+      "bytes": 200911,
+      "sha256": "e1fc1f3912c2e0e553e90d6db7f2bf00df1b25ffcabb481cdf23649e07758b00"
     },
     {
       "path": "studio-library-metrics-mobile.png",
       "width": 390,
       "height": 1100,
-      "bytes": 87152,
-      "sha256": "4f7af98d3194d89f801ca6937a45d32cf03f10bb66eafb7f68bcce9477bf1100"
+      "bytes": 87146,
+      "sha256": "887aa0a479a76c20f5eb9ad53b0f85ebddba28b7c045bf795a34c8bc572e10cb"
     },
     {
       "path": "studio-export-desktop.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 193048,
-      "sha256": "0c835fd77e1c2c5f8b3b816927d38a0776dcea0259bd5dfeb7268cf7c6cc2f87"
+      "bytes": 190756,
+      "sha256": "513bee0c5f4c5736248635fe0a2b4d051cc96a61bc3bde0ae7b0c4dc34de05d0"
     },
     {
       "path": "studio-export-mobile.png",
       "width": 390,
       "height": 1100,
-      "bytes": 77907,
-      "sha256": "49452f67f3beb551767c6d30aeec2fa585764cf3a98f4ab22aafe9d22b693727"
+      "bytes": 77829,
+      "sha256": "ff48d7344e150afdecce32a626129b5de7700194f77a9f15cf4ebbce19908a49"
     }
   ]
 }

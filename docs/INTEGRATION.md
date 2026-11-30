@@ -60,15 +60,15 @@
 
 ## 독립 콘셉트와 컴포넌트 미리보기
 
-작업실의 여섯 세트는 업무 시작점이고, 아홉 콘셉트는 별도로 선택하는 형태·타이포 위계·재질 기준입니다. `designSelection.concept`는 `minimal`, `soft`, `editorial`, `compact`, `brutalist`, `glass`, `expressive`, `terminal`, `tactile` 중 하나입니다. 기존 선택에서 이 값이 없으면 studio/precision은 minimal, bloom은 soft, editorial은 editorial, console은 compact, signal은 brutalist로 정규화합니다. 기존 세트 ID와 개별 soft/outline/solid 표현은 보존됩니다.
+작업실의 여섯 세트는 업무 시작점이고, 24개 콘셉트는 별도로 선택하는 형태·타이포 위계·재질 기준입니다. 정돈된 UI·콘텐츠·형태 강조·재질·기술·레트로 6개 분류와 한국어/영어 검색으로 탐색합니다. 전체 ID와 적용 원리는 [DESIGN-CONCEPTS.md](DESIGN-CONCEPTS.md)에 있습니다. 기존 9개 ID와 누락 시 세트별 기본 매핑(studio/precision → minimal, bloom → soft, editorial → editorial, console → compact, signal → brutalist)은 유지합니다. 새 콘셉트 선택은 팔레트·폰트·메뉴·모션·개별 요소 표현을 변경하지 않습니다. 검색과 필터는 내보낸 프로필에 포함하지 않습니다.
 
-`data/design-concepts.js`가 브라우저와 CLI의 단일 원본입니다. `node scripts/build-concepts.cjs`는 미리보기용 `css/concepts.css`를 생성합니다. 내보내기의 `selected-style.css`에는 선택한 콘셉트 하나만 같은 함수로 들어갑니다. 샘플 클래스명을 앱의 클래스라고 가정하지 말고 `--concept-*`를 현재 컴포넌트에 연결하세요. 형태·위계·깊이는 콘셉트가, 밀도·컨트롤 크기는 스타일이 담당하며 본문/코드 글꼴 선택은 그대로 유지합니다.
+`data/design-concepts.js`가 브라우저와 CLI의 단일 원본입니다. `node scripts/build-concepts.cjs`는 미리보기용 `css/concepts.css`와 콘셉트 문서를 생성합니다. 내보내기의 `selected-style.css`에는 선택한 콘셉트 하나만 같은 함수로 들어갑니다. 샘플 클래스명을 앱의 클래스라고 가정하지 말고 `--concept-*`를 현재 컴포넌트에 연결하세요. 형태·위계·깊이는 콘셉트가, 밀도·컨트롤 크기는 스타일이 담당하며 본문/코드 글꼴 선택은 그대로 유지합니다.
 
 포털 루트에 `data-theme`, `data-palette`, `data-style`, `data-concept`를 전달합니다. Glass의 장식층은 내비게이션·팝오버·대화상자에 제한되고 본문에는 불투명 의미 표면을 유지합니다. 선택된 재질도 토큰의 literal HEX 규칙과 dark-only 색상 범위를 바꾸지 않습니다.
 
 프레임워크 중립 예시는 통계·진행 상태·데이터 요소를 포함해 47종입니다. 툴팁은 고정 앵커·hover/focus·Escape 후 재열기를 지원하며 인터랙티브 내용은 별도 Popover를 씁니다. Toast는 최대 3개, 남은 시간 기준 hover/focus 일시정지, 되돌리기, 영구 오류 안내를 제공합니다. 모달에서 실행하는 알림은 해당 모달 아래 DOM에 두고 top layer로 표시해 보이면서도 조작 가능하게 합니다. 기존 앱에서는 이미 사용하는 접근성 라이브러리를 우선 재사용하세요.
 
-검증: `node scripts/test-design-concepts.cjs`, `node scripts/check-component-concepts.cjs`(Playwright), 기존 카탈로그·작업실·handoff 회귀 검사, `node scripts/audit.mjs`. 최종 단일 HTML은 `python3 scripts/bundle.py`로 다시 만듭니다.
+검증: `node scripts/test-concept-refresh.cjs`, `node scripts/test-concept-handoff.cjs`, `node scripts/check-concept-discovery.cjs`, `node scripts/check-concept-visuals.cjs`, `node scripts/check-concept-library.cjs`, `node scripts/test-design-concepts.cjs`, `node scripts/check-component-concepts.cjs`(Playwright), 기존 카탈로그·작업실·handoff 회귀 검사, `node scripts/audit.mjs`. 최종 단일 HTML은 `python3 scripts/bundle.py`로 다시 만듭니다.
 
 ## 실제 UI 라이브러리 비교와 내보내기
 
@@ -150,3 +150,10 @@ node scripts/smoke-library-metrics.cjs          # 선택 실행: 실제 공개 A
 컴포넌트 표현과 메뉴 선택 표시의 `프리셋 추천`은 선택한 세트의 기본 디자인이고, `선택됨`은 현재 적용한 디자인입니다. 메뉴 배치·구성·전환 속도는 옵션과 필드 아래에서 추천값을 확인합니다. 개별 변경 후에도 추천 기준은 유지되며 내보내기에는 실제 선택이 반영됩니다.
 
 다이얼로그·패널·토스트·툴팁·팝업 메뉴는 상세 미리보기에 바로 표시됩니다. 동작 확인 버튼으로 실제 열기·닫기를 확인할 수 있습니다.
+
+
+## 콘셉트 CSS와 실제 라이브러리의 적용 순서
+
+기본 라이브러리 CSS 뒤에 `selected-style.css`와 `selected-motion.css`를 한 번씩 연결합니다. 내보낸 `library-components.tsx`는 이 순서를 사용합니다. `data-concept`와 `data-ps-motion`을 본문 스코프와 포털에 함께 전달하세요. 공통 CSS는 일반 예시의 클래스와 `data-concept-part` 역할, `.ps-control`/`.ps-surface`를 같은 생성 원본에서 처리합니다. 앱에서는 해당 역할을 현재 선택자에 연결하고 프리뷰 클래스를 전제로 구조를 재작성하지 않습니다.
+
+콘셉트의 반경·경계·깊이·제목 위계와 스타일의 간격·본문·컨트롤 크기는 서로 다른 축입니다. 명시적인 본문·코드 폰트 선택이 우선하며, `none` 모션은 눌림 이동도 제거합니다. Glass의 기능 레이어와 Y2K의 광택은 별도 장식층이며 읽기 면은 불투명합니다. 투명도 줄이기·강제 색상에서는 장식층을 제거합니다. 외부 출처는 참고 링크이며 선택이나 내보내기에 네트워크가 필요하지 않습니다.

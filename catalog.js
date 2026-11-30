@@ -247,6 +247,7 @@
           esc(config.style) +
           '" data-concept="' +
           config.designSelection.concept +
+          '" data-ps-motion="' + config.designSelection.motion +
           '"><span class="pane-label">' +
           (mode === "light" ? "라이트" : "다크") +
           "</span>" +
@@ -295,40 +296,57 @@
       )
       .join("");
   }
-  function renderConcepts() {
+  let conceptQuery = '', conceptGroup = 'all';
+  function renderConceptResults() {
     const chosen = config.designSelection.concept;
-    if ($("concept-grid"))
-      $("concept-grid").innerHTML = designs.concepts.concepts
-        .map(
-          (c) =>
-            '<button type="button" class="concept-card" data-choose-concept="' +
-            c.id +
-            '" aria-pressed="' +
-            (c.id === chosen) +
-            '"><span class="concept-mini" data-concept="' +
-            c.id +
-            '" data-palette="' +
-            config.palette +
-            '" data-theme="' +
-            theme +
-            '"><span class="concept-surface"><span class="concept-kicker">프로젝트 03</span><strong class="concept-title">샘플 프로젝트</strong><span class="concept-lines"><i></i><i></i></span><span class="mini-action">프로젝트 열기</span></span></span><span class="concept-caption"><strong>' +
-            c.name +
-            "</strong><small>" +
-            c.traits.slice(0, 2).join(" · ") +
-            "</small></span></button>",
-        )
-        .join("");
-    if ($("catalog-concept")) {
-      $("catalog-concept").innerHTML = designs.concepts.concepts
-        .map((c) => '<option value="' + c.id + '">' + c.name + "</option>")
-        .join("");
-      $("catalog-concept").value = chosen;
-    }
-    if ($("concept-description"))
-      $("concept-description").textContent =
-        designs.concepts.get(chosen).description;
+    const matches = designs.concepts.search(conceptQuery, conceptGroup);
+    if ($('concept-grid')) $('concept-grid').innerHTML = matches.map(c =>
+      '<button type="button" class="concept-card" data-choose-concept="' + c.id + '" aria-pressed="' + (c.id === chosen) + '">' +
+      '<span class="concept-mini" data-concept="' + c.id + '" data-palette="' + esc(config.palette) + '" data-theme="' + theme + '">' +
+      '<span class="concept-surface"><span class="concept-kicker">프로젝트 03</span><strong class="concept-title">샘플 프로젝트</strong><span class="concept-lines"><i></i><i></i></span><span class="mini-action">프로젝트 열기</span></span></span>' +
+      '<span class="concept-caption"><strong>' + esc(c.name) + '</strong><small>' + esc(c.traits.slice(0,2).join(' · ')) + '</small></span></button>'
+    ).join('');
+    if ($('concept-count')) $('concept-count').textContent = matches.length + ' / ' + designs.concepts.concepts.length + '종';
+    if ($('concept-empty')) $('concept-empty').hidden = matches.length !== 0;
+    if ($('concept-current')) $('concept-current').textContent = '현재 선택: ' + designs.concepts.get(chosen).name + (matches.some(c=>c.id===chosen) ? '' : ' · 검색 결과 밖');
   }
-  function chooseConcept(id) {
+  function renderConcepts() {
+    const chosen = config.designSelection.concept, c = designs.concepts.get(chosen);
+    const group = $('concept-group');
+    if (group && !group.dataset.ready) {
+      group.innerHTML = '<option value="all">전체</option>' + designs.concepts.groups.map(g=>'<option value="'+g.id+'">'+esc(g.name)+'</option>').join('');
+      group.dataset.ready = 'true';
+    }
+    renderConceptResults();
+    if ($('catalog-concept')) {
+      $('catalog-concept').innerHTML = designs.concepts.concepts.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('');
+      $('catalog-concept').value = chosen;
+    }
+    if ($('concept-description')) {
+      const r = c.recommended;
+      const fontName = id => fonts.fonts.find(f=>f.id===id)?.name || id;
+      $('concept-description').innerHTML = '<p>'+esc(c.era)+' · '+esc(c.useCases.join(' / '))+'</p><p>'+esc(c.description)+'</p>' +
+        '<ul>'+[c.principles.typography,c.principles.surface,c.principles.interaction].map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>' +
+        '<p><strong>주의사항</strong></p><ul>'+c.avoid.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>' +
+        '<p><strong>추천 조합</strong> · 현재 선택은 유지됩니다.<br>팔레트: '+r.palettes.map(id=>esc(palettes.palettes.find(p=>p.id===id).name)).join(' / ') +
+        '<br>본문: '+esc(fontName(r.body))+' · 코드: '+esc(fontName(r.code))+'<br>크기·간격: '+esc(palettes.styles.find(s=>s.id===r.style).name)+'</p>' +
+        '<p>'+c.references.map(ref=>'<a href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">'+esc(ref.title)+' ↗</a>').join('<br>')+'<br>검토일 '+esc(c.reviewed)+'</p>';
+    }
+  }
+  $('concept-search')?.addEventListener('input', e => {
+    conceptQuery = e.target.value;
+    renderConceptResults();
+  });
+  $('concept-group')?.addEventListener('change', e => {
+    conceptGroup = e.target.value;
+    renderConceptResults();
+  });
+  $('concept-reset')?.addEventListener('click', () => {
+    conceptQuery = ''; conceptGroup = 'all';
+    $('concept-search').value = ''; $('concept-group').value = 'all';
+    renderConceptResults(); $('concept-search').focus({preventScroll:true});
+  });
+  function chooseConcept(id, focusCard = false) {
     config = core.normalize(
       {
         ...config,
@@ -339,13 +357,13 @@
       icons,
     );
     render();
-    document
+    if (focusCard) document
       .querySelector('[data-choose-concept="' + id + '"]')
       ?.focus({ preventScroll: true });
   }
   $("concept-grid")?.addEventListener("click", (e) => {
     const b = e.target.closest("[data-choose-concept]");
-    if (b) chooseConcept(b.dataset.chooseConcept);
+    if (b) chooseConcept(b.dataset.chooseConcept, true);
   });
   $("catalog-concept")?.addEventListener("change", (e) =>
     chooseConcept(e.target.value),

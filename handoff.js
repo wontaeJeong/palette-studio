@@ -135,7 +135,7 @@
     const panes = mode === "split" ? ["light", "dark"] : [mode];
     $("ah-preview-grid").innerHTML = panes.map((theme) =>
       '<div class="ah-mock" data-theme="' + esc(theme) + '" data-palette="' +
-        esc(config.palette) + '" data-style="' + esc(config.style) + '" data-concept="' + (config.designSelection?.concept || 'minimal') + '">' +
+        esc(config.palette) + '" data-style="' + esc(config.style) + '" data-concept="' + (config.designSelection?.concept || 'minimal') + '" data-ps-motion="' + (config.designSelection?.motion || 'none') + '">' +
         '<div class="ah-mock-header"><span>' + esc(p.name) + '</span><span>' +
         (theme === "light" ? "라이트" : "다크") + '</span></div>' +
         '<div class="ah-mock-area' + (selection ? ' ah-nav-frame' : '') + '" data-concept-part="surface"' + (selection ? ' data-navigation="' + selection.navigation + '" data-menu-structure="' + selection.navigationStructure + '"' : '') + '>' +

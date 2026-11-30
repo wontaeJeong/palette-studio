@@ -10317,9 +10317,5 @@ select {
 .ps-library .MuiSnackbar-root {z-index:1600;max-width:calc(100vw - 24px);}
 .ps-library .MuiAlert-icon {color:var(--color-success);}
 .ps-library .MuiDialog-paper {max-width:calc(100vw - 32px);margin:16px;}
-.ps-library[data-concept="terminal"] .ps-surface {border-style:dashed;}
-.ps-library[data-concept="expressive"] .ps-surface {border-radius:26px 8px 26px 8px;}
-.ps-library[data-concept="glass"] .ps-surface {background:var(--color-raised);box-shadow:inset 0 1px 0 #FFFFFF55,0 6px 20px #00000018;}
-.ps-library[data-concept="editorial"] .ps-surface {border-inline-width:0;}
 @media (prefers-reduced-motion:reduce) {.ps-library *, .ps-library *::before, .ps-library *::after {transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
 @media (forced-colors:active) {.ps-library :is(.ps-control,.ps-surface,.ps-tooltip,.ps-toast) {border:1px solid CanvasText;box-shadow:none;background-image:none;}}

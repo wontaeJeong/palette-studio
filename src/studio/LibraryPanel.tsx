@@ -394,6 +394,7 @@ export function LibraryPreview() {
                     theme,
                     palette: config.palette,
                     concept: concept.id,
+                    motion: config.designSelection.motion,
                     style: config.style,
                     tokens: p.modes[theme],
                     shape: concept.tokens,

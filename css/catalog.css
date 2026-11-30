@@ -1747,7 +1747,7 @@ footer {
 }
 .concept-mini .concept-title {
   font-size: calc(var(--concept-title) * 0.5);
-  white-space: nowrap;
+  white-space: normal;
 }
 .concept-lines {
   display: grid;
@@ -1958,3 +1958,20 @@ footer {
 .sample-interaction {
   margin-top: 16px;
 }
+
+/* Discovery controls remain mounted while only matching cards are rendered. */
+.concept-discovery {display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.55fr);gap:10px;margin:14px 0 8px;}
+.concept-discovery input,.concept-discovery select {width:100%;min-height:40px;}
+.concept-result-summary {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:12px;}
+.concept-result-summary button {min-height:40px;padding:6px 10px;font-size:11px;}
+.concept-current {font-size:12px;font-weight:650;margin:0 0 12px;overflow-wrap:anywhere;}
+.concept-guidance {margin-top:16px;border-top:1px solid var(--color-line);padding-top:12px;}
+.concept-guidance summary {cursor:pointer;font-size:12px;font-weight:650;min-height:32px;}
+.concept-guidance ul {padding-inline-start:18px;}
+.concept-guidance p {margin-block:10px;}
+.concept-guidance a {text-decoration:underline;text-underline-offset:3px;}
+.concept-card:focus-visible {outline:3px solid var(--color-focus);outline-offset:2px;}
+.concept-grid {padding:4px;}
+.concept-card .concept-mini .concept-title {white-space:normal;line-height:1.2;}
+.concept-card .concept-mini .concept-surface {height:100%;min-height:0;align-content:space-between;gap:6px;}
+@media (max-width:360px) {.concept-discovery {grid-template-columns:1fr;}}

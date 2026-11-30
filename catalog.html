@@ -53,7 +53,7 @@
           </div>
           <p>색상·형태·폰트·컴포넌트가 함께 선택됩니다.</p>
         </div>
-        <div id="set-grid" class="set-grid"></div><label class="catalog-concept-label">디자인 콘셉트<select id="catalog-concept"></select></label><p id="concept-description" class="help"></p>
+        <div id="set-grid" class="set-grid"></div><label class="catalog-concept-label">디자인 콘셉트<select id="catalog-concept"></select></label><a href="#concepts">24개 콘셉트 비교</a>
       </section>
       <section class="workbench" aria-labelledby="encyclopedia-heading">
         <div class="section-head">
@@ -155,6 +155,18 @@
             <p id="save-status" class="help" role="status"></p>
           </aside>
         </div>
+      </section>
+      <section id="concepts" aria-labelledby="concepts-heading">
+        <div class="section-head"><h2 id="concepts-heading">디자인 콘셉트</h2></div>
+        <div class="concept-discovery">
+            <label>콘셉트 검색<input id="concept-search" type="search" placeholder="이름, 특징, 용도" autocomplete="off" /></label>
+            <label>분류<select id="concept-group"><option value="all">전체</option></select></label>
+          </div>
+          <div class="concept-result-summary"><span id="concept-count" role="status"></span><button id="concept-reset" type="button">검색 초기화</button></div>
+          <p id="concept-current" class="concept-current"></p>
+          <div id="concept-grid" class="concept-grid"></div>
+          <p id="concept-empty" class="help" hidden>검색 결과가 없습니다. 검색어나 분류를 바꿔보세요.</p>
+          <details class="concept-guidance"><summary>선택한 콘셉트의 용도·추천·주의사항</summary><div id="concept-description" class="help"></div></details>
       </section>
       <section id="handoff" class="handoff" aria-labelledby="handoff-heading">
         <div>

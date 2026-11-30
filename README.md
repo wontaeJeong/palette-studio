@@ -42,6 +42,13 @@ GitHub Pages는 `main` 브랜치의 루트 디렉터리를 배포합니다.
 | 진행·상태 | Progress bar, Circular progress, Stepper, Skeleton, Spinner, Error state |
 | 데이터 | Metric card, Data table, Timeline |
 
+
+### UI/UX 패턴 용어 사전
+
+- [UI 패턴 용어 사전](docs/UI-PATTERN-GLOSSARY.md): 레이아웃·카드·화면 상태·여백·입력·오버레이·콘텐츠·모션 81개 용어의 의미와 구현 기준.
+- [기계 판독용 용어 데이터](data/ui-pattern-glossary.json): 표준 영문명, 한국어명, 관련 기존 도감 ID와 확인 출처를 담은 확장 레퍼런스. 기존 47개 시연 요소 및 선택 프로필과 별개로 사용합니다.
+- 프로젝트의 필수 디자인 시스템과 선택된 디자인 계약을 우선하며, 용어 사전은 불필요한 컴포넌트 추가나 디자인 강제를 의미하지 않습니다.
+
 ### 통계와 대시보드 미리보기
 
 - 프로젝트 미리보기에서 지표·막대·선·도넛 차트와 진행률을 함께 비교합니다. 전체 47종은 컴포넌트 검색과 종류 필터로 확인합니다.

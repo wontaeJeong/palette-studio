@@ -35,6 +35,10 @@ Use this project to *choose and lock* a design vocabulary (color, typography, de
 - **Internationalization:** allow long Korean/English text, date/number variations and empty strings without breaking layout.
 - **Charts:** data and axis labels, units, legends and accessible explanation. Keep tooltips legible and never invent data to fit a design.
 
+## UI pattern vocabulary
+
+Use the [UI pattern glossary](docs/UI-PATTERN-GLOSSARY.md) and [structured data](data/ui-pattern-glossary.json) to name the intended component or layout, its placement, behavior and required states. Distinguish similarly named patterns (e.g. modal vs. popover, toast vs. snackbar, numeric stepper vs. workflow stepper). The target project's mandatory design system (including DSDS where applicable), explicit design contract and accessibility requirements take priority. Glossary references are not additional implemented demos or permission to add unrelated UI.
+
 ## Token rules
 
 - `data/palettes.json` and generated `css/palettes/*.css` define the canonical color values.

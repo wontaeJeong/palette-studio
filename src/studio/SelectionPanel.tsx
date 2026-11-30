@@ -7,6 +7,7 @@ import { FontPanel } from "./FontPanel";
 import { IconPanel } from "./IconPanel";
 import { ComponentPanel, ChoiceStatus } from "./ComponentPanel";
 import { LibraryPanel } from "./LibraryPanel";
+import { ConceptPanel } from "./ConceptPanel";
 import type {
   PaletteId,
   StyleId,
@@ -118,57 +119,7 @@ export function SelectionPanel() {
           {set.recommendationReason}
         </p>
       </section>
-      <section
-        className="inspector-section concept-section"
-        aria-labelledby="concept-heading"
-      >
-        <div className="section-head">
-          <div>
-            <h2 id="concept-heading">디자인 콘셉트</h2>
-          </div>
-          <small>9가지 콘셉트</small>
-        </div>
-        <p className="help">
-          같은 내용으로 형태와 깊이를 비교하세요. 색상과 글꼴은 선택한 그대로
-          유지됩니다.
-        </p>
-        <div id="concept-grid" className="concept-grid">
-          {designs.concepts.concepts.map((c) => (
-            <button
-              type="button"
-              key={c.id}
-              className="concept-card"
-              data-choose-concept={c.id}
-              aria-pressed={c.id === selection.concept}
-              onClick={() => update({ designSelection: { concept: c.id } })}
-            >
-              <span
-                className="concept-mini"
-                data-concept={c.id}
-                data-palette={config.palette}
-                data-theme={theme}
-              >
-                <span className="concept-surface">
-                  <span className="concept-kicker">프로젝트 03</span>
-                  <strong className="concept-title">샘플 프로젝트</strong>
-                  <span className="concept-lines">
-                    <i />
-                    <i />
-                  </span>
-                  <span className="mini-action">프로젝트 열기</span>
-                </span>
-              </span>
-              <span className="concept-caption">
-                <strong>{c.name}</strong>
-                <small>{c.traits.slice(0, 2).join(" · ")}</small>
-              </span>
-            </button>
-          ))}
-        </div>
-        <p id="concept-description" className="help" aria-live="polite">
-          {designs.concepts.get(selection.concept).description}
-        </p>
-      </section>
+      <ConceptPanel />
       <section
         className="inspector-section"
         aria-labelledby="appearance-heading"
@@ -403,6 +354,7 @@ export function SelectionPanel() {
                   data-palette={config.palette}
                   data-style={config.style}
                   data-concept={selection.concept}
+                  data-ps-motion={selection.motion}
                 >
                   <span className="pane-label">
                     {mode === "light" ? "라이트" : "다크"}
@@ -436,6 +388,7 @@ export function SelectionPanel() {
                   data-palette={config.palette}
                   data-style={config.style}
                   data-concept={selection.concept}
+                  data-ps-motion={selection.motion}
                 >
                   <span className="pane-label">
                     {mode === "light" ? "라이트" : "다크"}

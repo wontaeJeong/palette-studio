@@ -26,6 +26,15 @@ jobs:
           node --check handoff.js
           node --check data/handoff-core.js
           node scripts/build-icons-react.mjs --check
+          node scripts/check-handoff-schemas.cjs
+          node scripts/test-design-handoff.cjs
+          node scripts/test-navigation-designs.cjs
+          node scripts/build-concepts.cjs
+          node scripts/test-design-concepts.cjs
+          node scripts/test-concept-refresh.cjs
+          node scripts/test-concept-handoff.cjs
+          node scripts/test-ui-libraries.cjs
+          node --test scripts/test-library-metrics.cjs
           node scripts/check-icons.cjs
           python3 scripts/vendor_fonts.py
           python3 scripts/audit-fonts.py
@@ -34,7 +43,7 @@ jobs:
           npm run check:build
           node scripts/check-screenshot-freshness.cjs
       - name: Verify generated sources are committed
-        run: git diff --exit-code -- css data/catalog.js data/font-catalog.js data/fonts.json data/palettes.json data/profile.schema.json index.html assets/studio.js assets/library-preview-LICENSES.txt START-HERE.html
+        run: git diff --exit-code -- docs/DESIGN-CONCEPTS.md css data/catalog.js data/font-catalog.js data/fonts.json data/palettes.json data/profile.schema.json index.html assets/studio.js assets/library-preview-LICENSES.txt START-HERE.html
   browser:
     runs-on: ubuntu-latest
     steps:
@@ -57,6 +66,10 @@ jobs:
           npm run test:studio
           npm run test:distributions
           node scripts/check-studio-flow.cjs
+          node scripts/check-concept-discovery.cjs
+          SKIP_CONCEPT_CAPTURES=1 node scripts/check-concept-visuals.cjs
+          node scripts/check-concept-library.cjs
+          node scripts/check-concept-regressions.cjs
           node scripts/check-fonts.cjs
           node scripts/check-icon-studio.cjs
           node scripts/check-handoff-browser.cjs

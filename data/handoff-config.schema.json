@@ -636,7 +636,22 @@
             "glass",
             "expressive",
             "terminal",
-            "tactile"
+            "tactile",
+            "swiss",
+            "bento",
+            "paper",
+            "typographic",
+            "gallery",
+            "bauhaus",
+            "geometric",
+            "clay",
+            "layered",
+            "industrial",
+            "blueprint",
+            "pixel",
+            "retro",
+            "deco",
+            "y2k"
           ]
         },
         "navigationStyle": {

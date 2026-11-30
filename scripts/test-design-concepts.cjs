@@ -23,6 +23,7 @@ const ids = [
   "expressive",
   "terminal",
   "tactile",
+  "swiss", "bento", "paper", "typographic", "gallery", "bauhaus", "geometric", "clay", "layered", "industrial", "blueprint", "pixel", "retro", "deco", "y2k",
 ];
 assert.deepEqual(
   concepts.concepts.map((c) => c.id),

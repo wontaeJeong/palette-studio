@@ -27,6 +27,7 @@ export function PairedDemo({
           data-palette={config.palette}
           data-style={config.style}
           data-concept={config.designSelection.concept}
+          data-ps-motion={config.designSelection.motion}
         >
           <span className="pane-label">
             {mode === "light" ? "라이트" : "다크"}

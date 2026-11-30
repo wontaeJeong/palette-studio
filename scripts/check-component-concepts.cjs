@@ -22,6 +22,31 @@ const os = require("node:os");
         .evaluate((el) => (el.open = true));
       await page.locator(`[data-component="${id}"]`).click();
     }
+    if (!only || only === "motion") {
+      await open("button");
+      for (const motion of ["none", "standard", "none"]) {
+        await page.evaluate((motion) => PaletteCatalog.update({
+          designSelection: { concept: "tactile", motion },
+        }), motion);
+        for (const scope of ["#navigation-preview", "#motion-preview"]) {
+          const durations = await page.locator(scope + " .preview-pane").evaluateAll(
+            (nodes) => nodes.map((el) => getComputedStyle(el).getPropertyValue("--concept-duration")),
+          );
+          assert.equal(durations.length, 2);
+          assert(durations.every((value) => motion === "none" ? parseFloat(value) === 0 : parseFloat(value) > 0), scope + " honors selected " + motion + " motion");
+        }
+        for (const scope of ["#component-grid", "#detail-demo"]) {
+          const durations = await page.locator(scope + " .sample-button").evaluateAll(
+            (nodes) => nodes.map((el) => getComputedStyle(el).transitionDuration),
+          );
+          assert(durations.length > 0, scope + " contains real button samples");
+          assert(durations.every((duration) => duration.split(",").every(
+            (value) => motion === "none" ? parseFloat(value) === 0 : parseFloat(value) > 0,
+          )), scope + " honors selected " + motion + " motion");
+        }
+      }
+      await page.keyboard.press("Escape");
+    }
     if (!only || only === "tooltip") {
       await open("tooltip");
       const trigger = page.locator(
@@ -87,8 +112,8 @@ const os = require("node:os");
     if (!only || only === "concepts") {
       assert.equal(
         await page.locator("[data-choose-concept]").count(),
-        9,
-        "nine concepts have independent controls",
+        24,
+        "all concepts have independent controls",
       );
       assert(
         await page
@@ -108,7 +133,7 @@ const os = require("node:os");
         "glass",
         "expressive",
         "terminal",
-        "tactile",
+        "tactile", "swiss", "bento", "paper", "typographic", "gallery", "bauhaus", "geometric", "clay", "layered", "industrial", "blueprint", "pixel", "retro", "deco", "y2k",
       ]) {
         await page.locator(`[data-choose-concept="${id}"]`).click();
         assert.equal(
@@ -144,14 +169,14 @@ const os = require("node:os");
       }
       assert.equal(
         signatures.size,
-        9,
+        24,
         "all concepts produce different component geometry/type/elevation",
       );
       await page.reload();
       assert.equal(
         (await page.evaluate(() => PaletteCatalog.getConfig())).designSelection
           .concept,
-        "tactile",
+        "y2k",
       );
     }
     if (!only || only === "popover") {
@@ -294,7 +319,7 @@ const os = require("node:os");
         "glass",
         "expressive",
         "terminal",
-        "tactile",
+        "tactile", "swiss", "bento", "paper", "typographic", "gallery", "bauhaus", "geometric", "clay", "layered", "industrial", "blueprint", "pixel", "retro", "deco", "y2k",
       ]) {
         await page.evaluate(
           (id) =>
@@ -353,7 +378,7 @@ const os = require("node:os");
             r.y + r.height <= 845,
           "overlay stays within mobile viewport: " + kind,
         );
-        assert.equal(await overlay.getAttribute("data-concept"), "tactile");
+        assert.equal(await overlay.getAttribute("data-concept"), "y2k");
         await page.keyboard.press("Escape");
         assert(await page.locator("#component-dialog").isVisible());
         await page.keyboard.press("Escape");

@@ -61,7 +61,9 @@ GitHub Pages는 `main` 브랜치의 루트 디렉터리를 배포합니다.
 
 ### 독립 콘셉트와 실제 UI 라이브러리
 
-- 세트와 별도로 미니멀(Minimal), 소프트(Soft), 에디토리얼(Editorial), 컴팩트(Compact), 브루탈리스트(Brutalist), 글래스(Glass), 익스프레시브(Expressive), 터미널(Terminal), 택타일(Tactile) 9종을 비교합니다. 실제 컴포넌트의 형태·위계·경계·깊이·간격이 달라지며 선택한 본문/코드 폰트는 유지합니다.
+- 세트와 별도로 **24개 디자인 콘셉트**를 비교합니다. 정돈된 UI·콘텐츠·형태 강조·재질·기술·레트로 6개 분류와 이름·특징·용도 검색을 제공합니다. 기존 9종에 Swiss, Bento, Paper, Typographic, Gallery, Bauhaus, Geometric, Clay, Layered, Industrial, Blueprint, Pixel, Retro, Deco, Y2K를 추가했습니다.
+- 같은 프로젝트에서 형태·제목 위계·구획·경계·깊이를 비교합니다. 선택한 팔레트·본문/코드 폰트·메뉴·모션은 유지됩니다. 검색 결과 밖에 있는 현재 선택도 표시하며, 추천 조합은 자동 적용하지 않습니다.
+- [콘셉트별 원리·추천·출처](docs/DESIGN-CONCEPTS.md)와 [24종 비교·검증 기록](docs/DESIGN-CONCEPTS-QA.md)을 확인할 수 있습니다. 내보낸 `design.md`, 작업지시와 QA에는 선택한 콘셉트의 기준만 들어갑니다. 현대적 활용과 역사적 양식의 재해석을 구분하며 전체를 신규 트렌드로 표시하지 않습니다.
 - 기존 UI/Vanilla와 Base UI, Radix Primitives, React Aria, MUI, Mantine을 선택합니다. 별도의 실제 라이브러리 영역은 로컬에 번들한 패키지의 Button·Tooltip·Dialog·Popover·알림을 실행합니다. 일반 프로젝트/도감 예시는 프레임워크 중립입니다.
 - Radix·React Aria 알림은 Sonner 보조 런타임입니다. shadcn/ui는 Base UI/Radix 기반으로 복사해 관리하는 레시피이며 독립 런타임으로 설치하지 않습니다. 선택은 기존 앱의 라이브러리 교체를 승인하거나 대상 프레임워크를 자동 변경하지 않습니다.
 - 라이브러리 카드의 **지표 새로고침**을 누르면 공개 GitHub REST와 npm 다운로드 API를 조회합니다. 초기 메트릭 요청은 0건이며 인증·서버가 필요 없습니다. 소스별 정상 값을 1시간 캐시하고, 부분 실패 시 이전 값·실패·조회 시각을 함께 표시합니다.
@@ -123,7 +125,7 @@ node scripts/create-design-handoff.cjs --config handoff-config.json --out design
 
 | 콘셉트 비교 | 실제 로컬 Base UI · Light/Dark |
 |---|---|
-| ![9개 독립 콘셉트와 실제 프로젝트](previews/studio-concepts-desktop.png) | ![실제 Base UI 컴포넌트](previews/studio-library-base-ui.png) |
+| ![24개 독립 콘셉트와 실제 프로젝트](previews/studio-concepts-desktop.png) | ![실제 Base UI 컴포넌트](previews/studio-library-base-ui.png) |
 
 | 제목·설명·작업이 있는 알림 | 실제 메트릭의 캐시 표시 |
 |---|---|
@@ -166,7 +168,7 @@ node scripts/create-design-handoff.cjs --config handoff-config.json --out design
 | `catalog.html`, `catalog.js`, `css/catalog.css` | 디자인 세트와 컴포넌트 도감 화면 |
 | `library-metrics.js`, `library-workspace.js` | 소스별 메트릭 캐시·명시적 조회·실제 라이브러리 작업실 |
 | `examples/library-preview/`, `data/ui-libraries.js` | 실제 패키지 원본·잠금 버전·공유 내보내기 레시피 |
-| `data/design-concepts.js` | 독립 콘셉트 9종, 공유 CSS·구현 기준 |
+| `data/design-concepts.js` | 독립 콘셉트 24종, 검색·분류·공유 CSS·구현 기준 |
 | `component-demos.js` | 툴팁·토스트·메뉴·팝오버·모달 수명과 접근성 |
 | `data/design-catalog.js` | 세트·요소·표현 정의, 선택 검증, 작업지시 규칙 |
 | `src/studio/`, `assets/studio.js`, `css/workspace.css` | React 통합 편집·프로젝트 미리보기·확인 및 내보내기 |

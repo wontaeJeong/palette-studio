@@ -13,7 +13,7 @@ Use this project to *choose and lock* a design vocabulary (color, typography, de
 | Dimension | Reference | Rule |
 |---|---|---|
 | Color | 32 palettes × 2 modes | Semantic roles; select one, respect mode scope |
-| Concept | 9 independent presets | Shape, hierarchy and purposeful material/elevation; explicit fonts stay authoritative |
+| Concept | 24 independent presets across 6 categories | Shape, hierarchy and purposeful material/elevation; explicit fonts stay authoritative |
 | Shape & density | 6 style presets | Independent of color, responsive to app density |
 | Typography | 24 OFL fonts | Separate body/code roles, explicit fallback and license |
 | Iconography | 95 pinned Lucide SVGs | currentColor, accessible names, fixed source and tests |
@@ -25,7 +25,8 @@ Use this project to *choose and lock* a design vocabulary (color, typography, de
 
 - **Hierarchy over decoration:** primary action and current selection should be obvious; decorative accent everywhere weakens focus.
 - **Shape with purpose:** use cards for genuinely bounded entities, tables/lists for scan-friendly data and text flows for documentation.
-- **Explicit concepts:** `designSelection.concept` authorizes its documented shape and material choices. Glass belongs to functional navigation/overlay layers with an opaque fallback; reading surfaces stay solid. Concept decoration never redefines semantic colors or removes focus, reduced-motion or forced-colors support.
+- **Reference-backed vocabulary:** search the 24 concepts by name, traits or use case. Contemporary use and historical revival are identified separately; source links and the 2026-11-14 review date describe research, not a popularity ranking. See `docs/DESIGN-CONCEPTS.md`. Recommendations never override explicit palette, font, navigation or motion choices.
+- **Explicit concepts:** `designSelection.concept` authorizes its documented shape and material choices. Glass belongs to functional navigation/overlay layers with an opaque fallback; reading surfaces stay solid. Concept decoration never redefines semantic colors or removes focus, reduced-motion or forced-colors support. Glass and gloss provide reduced-transparency fallbacks; motion `none` also disables press translations.
 - **Anti-patterns:** no obligatory colored left borders on every callout, no redundant nested cards, no arbitrary giant radii, needless glow, gradient or pill badges.
 - **State clarity:** running, queued, success, review, rejected, failed and severity are different meanings; preserve text as well as symbol/color.
 - **Density-aware:** compact operating consoles can be dense without losing touch targets, focus outlines or readable rows.

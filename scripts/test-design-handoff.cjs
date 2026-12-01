@@ -72,6 +72,39 @@ try {
     assert.notEqual(drift.status,0);
     assert.match(drift.stderr,/drift/);
   });
+  const reused = path.join(temp, "repeat-export");
+  const command = ["scripts/create-design-handoff.cjs", "--out", reused];
+  const broad = [...command, "--ui-library", "base-ui", "--icons", "house", "--font-source", "local-only"];
+  const nextConfig = path.join(temp, "next-preset.json");
+  fs.writeFileSync(nextConfig, JSON.stringify({ designSelection: {
+    ...require("../data/design-catalog.js").selection("studio"), concept: "soft",
+  } }));
+  const narrow = [...command, "--config", nextConfig, "--ui-library", "vanilla", "--scope", "dark-only", "--icons", "search", "--font-source", "system"];
+  execFileSync(process.execPath, broad, { cwd: root });
+  const custom = path.join(reused, "icons", "project-logo.svg");
+  fs.writeFileSync(custom, "project-owned");
+  const unrelatedCatalogIcon = path.join(reused, "icons", "menu.svg");
+  fs.copyFileSync(path.join(root, "assets/icons/menu.svg"), unrelatedCatalogIcon);
+  execFileSync(process.execPath, [...broad, "--check"], { cwd: root });
+  // A handoff created by the pre-inventory CLI must also migrate safely.
+  fs.rmSync(path.join(reused, ".palette-studio-files.json"), { force: true });
+  const previousIcon = fs.readFileSync(path.join(reused, "icons", "house.svg"));
+  execFileSync(process.execPath, narrow, { cwd: root });
+  for (const retired of ["shadcn-tokens.css", "library-adapter.tsx", "library-theme.ts", "icons/house.svg", "fonts/pretendard/OFL.txt"]) {
+    assert(!fs.existsSync(path.join(reused, retired)), "Unexpected prior output: " + retired);
+  }
+  assert(fs.existsSync(unrelatedCatalogIcon), "Never-selected catalog assets belong to the project");
+  assert.equal(fs.readFileSync(custom, "utf8"), "project-owned");
+  execFileSync(process.execPath, [...narrow, "--check"], { cwd: root });
+  fs.writeFileSync(path.join(reused, "icons", "house.svg"), previousIcon);
+  assert.notEqual(spawnSync(process.execPath, [...narrow, "--check"], { cwd: root }).status, 0, "check detects a leftover generated icon");
+  assert.deepEqual(fs.readFileSync(path.join(reused, "icons", "house.svg")), previousIcon, "check is read-only");
+  const retiredIcon = path.join(reused, "icons", "house.svg");
+  fs.writeFileSync(retiredIcon, "user-edited icon");
+  const conflict = spawnSync(process.execPath, narrow, { cwd: root, encoding: "utf8" });
+  assert.notEqual(conflict.status, 0);
+  assert.match(conflict.stderr, /conflicting file/i);
+  assert.equal(fs.readFileSync(retiredIcon, "utf8"), "user-edited icon");
   const configPath=path.join(temp,"browser-config.json");
   fs.writeFileSync(configPath,JSON.stringify({palette:"graphite-plum",layout:"content",scope:"dark-only",
     target:"existing-app",fonts:{body:"system",code:"system",source:"system"},icons:["book-open"]}));

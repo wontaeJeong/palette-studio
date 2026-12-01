@@ -32,120 +32,35 @@
       (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   } catch {}
   if (!["light", "dark"].includes(theme)) theme = "light";
-  const initial = () =>
-    core.normalize(
-      {
-        ...designs.sets[0].config,
-        designSelection: designs.selection("studio"),
-      },
-      palettes,
-      fonts,
-      icons,
-    );
-  try {
-    let candidate;
-    if (params.has("selection") || params.has("catalogConfig"))
-      candidate = JSON.parse(
-        params.get("selection") || params.get("catalogConfig"),
-      );
-    else {
-      let stored;
-      try {
-        stored = JSON.parse(
-          localStorage.getItem("palette-studio-handoff-v1") || "null",
-        );
-      } catch {
-        recovery =
-          "저장된 선택을 읽지 못했습니다. 링크의 선택값을 우선 사용합니다.";
-      }
-      let legacy = {};
-      try {
-        legacy = JSON.parse(localStorage.getItem("palette-studio-v1") || "{}");
-      } catch {}
-      if (!legacy || typeof legacy !== "object" || Array.isArray(legacy))
-        legacy = {};
-      candidate = stored || {
-        ...initial(),
-        ...legacy,
-        fonts: {
-          body: legacy.bodyFont || initial().fonts.body,
-          code: legacy.codeFont || initial().fonts.code,
-          source: legacy.fontSource || initial().fonts.source,
-        },
-      };
+  const defaults = core.normalize({
+    ...designs.sets[0].config,
+    designSelection: designs.selection("studio"),
+  }, palettes, fonts, icons);
+  function readSaved(key) {
+    try { return JSON.parse(localStorage.getItem(key) || "null"); }
+    catch {
+      recovery = "저장된 선택을 읽지 못했습니다. 링크의 선택값을 우선 사용합니다.";
+      return null;
     }
-    if (
-      !candidate ||
-      typeof candidate !== "object" ||
-      Array.isArray(candidate)
-    ) {
-      if (params.has("selection") || params.has("catalogConfig"))
-        throw Error("Invalid selection");
-      candidate = initial();
-      recovery =
-        "저장된 설정을 복원할 수 없어 기본값에서 시작합니다. 링크의 선택값을 우선 사용합니다.";
-    }
-    if (!params.has("selection") && !params.has("catalogConfig")) {
-      // Recover persisted data before applying the link's explicit choices.
-      if (candidate.target === "existing-gate") {
-        candidate.target = "existing-app";
-        candidate.scope = "dark-only";
-      }
-      try {
-        candidate = core.normalize(candidate, palettes, fonts, icons);
-      } catch {
-        candidate = initial();
-        recovery =
-          "저장된 설정이 오래되어 기본값을 복원했습니다. 링크의 선택값을 우선 사용합니다.";
-      }
-      for (const key of [
-        "palette",
-        "style",
-        "target",
-        "scope",
-        "layout",
-        "framework",
-        "uiLibrary",
-        "project",
-      ])
-        if (params.has(key)) candidate[key] = params.get(key);
-      if (candidate.target === "existing-gate") {
-        candidate.target = "existing-app";
-        candidate.scope = "dark-only";
-      }
-      candidate.fonts = { ...candidate.fonts };
-      for (const [key, name] of [
-        ["bodyFont", "body"],
-        ["codeFont", "code"],
-        ["fontSource", "source"],
-      ])
-        if (params.has(key)) candidate.fonts[name] = params.get(key);
-      if (params.has("icons"))
-        candidate.icons = params.get("icons").split(",").filter(Boolean);
-      if (params.has("concept"))
-        candidate.designSelection = {
-          ...(candidate.designSelection || designs.selection("studio")),
-          concept: params.get("concept"),
-        };
-      if (params.has("designSelection"))
-        candidate.designSelection = JSON.parse(params.get("designSelection"));
-    }
-    config = core.normalize(
-      {
-        ...candidate,
-        designSelection:
-          candidate.designSelection === undefined
-            ? designs.selection("studio")
-            : candidate.designSelection,
-      },
-      palettes,
-      fonts,
-      icons,
-    );
-  } catch {
-    config = initial();
-    recovery = "저장된 선택을 읽지 못해 기본 세트를 표시합니다.";
   }
+  let saved = readSaved("palette-studio-handoff-v1");
+  if (saved == null) {
+    const legacy = readSaved("palette-studio-v1");
+    if (legacy && typeof legacy === "object" && !Array.isArray(legacy)) saved = {
+      ...defaults, ...legacy,
+      fonts: {
+        body: legacy.bodyFont || defaults.fonts.body,
+        code: legacy.codeFont || defaults.fonts.code,
+        source: legacy.fontSource || defaults.fonts.source,
+      },
+    };
+  }
+  function restore(params, previous) {
+    const result = core.restoreSelectionFragment(params, previous, defaults, palettes, fonts, icons);
+    config = {...result.config, designSelection: result.config.designSelection ?? designs.selection("studio")};
+    recovery = result.recovery || recovery;
+  }
+  restore(params, saved);
   const demo = window.PaletteSampleMarkup.demo;
   window.PaletteDashboardDemos.bind(document);
 
@@ -198,7 +113,7 @@
     }).toString();
     return url.href;
   }
-  function persist() {
+  function persist(preserveAnchor) {
     const linked = linkConfig();
     try {
       localStorage.setItem("palette-studio-handoff-v1", JSON.stringify(linked));
@@ -207,14 +122,10 @@
       $("save-status").textContent =
         "브라우저 저장을 사용할 수 없습니다. 링크나 설정 JSON으로 보관하세요.";
     }
-    const p = new URLSearchParams({ selection: JSON.stringify(linked) });
-    try {
-      history.replaceState(
-        null,
-        "",
-        location.pathname + location.search + "#" + p,
-      );
-    } catch {}
+    if (!preserveAnchor) {
+      try { history.replaceState(null, "", shareURL()); } catch {}
+    }
+    recovery = "";
     // Explicit fragment carries the configuration across file:// storage isolation.
     if ($("open-handoff"))
       $("open-handoff").href =
@@ -521,7 +432,7 @@
       demo(active, variant, false, mode),
     );
   }
-  function render() {
+  function render(preserveAnchor = false) {
     document.documentElement.dataset.palette = config.palette;
     document.documentElement.dataset.style = config.style;
     document.documentElement.dataset.theme = theme;
@@ -612,7 +523,7 @@
     renderSets();
     renderConcepts();
     renderComponents();
-    persist();
+    persist(preserveAnchor);
     const fontKey = JSON.stringify(config.fonts);
     if (fontKey !== appliedFontKey) {
       appliedFontKey = fontKey;
@@ -839,7 +750,13 @@
   };
   let fontsReady, appliedFontKey;
   window.PaletteComponentDemos.init(() => config);
-  render();
+  window.addEventListener("hashchange", () => {
+    const linked = new URLSearchParams(location.hash.slice(1));
+    if (!core.hasSelectionFragment(linked)) return;
+    restore(linked, config);
+    render();
+  });
+  render(Boolean(location.hash) && !core.hasSelectionFragment(params));
   if (params.has("motion-preview")) {
     $("motion-options").open = true;
     $("motion-options").scrollIntoView({ block: "start", behavior: "instant" });

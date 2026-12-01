@@ -41,6 +41,7 @@ export function createSelectionStore(dependencies: SelectionDependencies, initia
   return {
     getSnapshot: (): SelectionSnapshot => snapshot,
     getConfig: (): SelectionConfig => copy(snapshot),
+    replace: (config: SelectionConfig): void => commit(config),
     update(patch: SelectionPatch): void {
       commit({
         ...snapshot,

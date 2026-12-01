@@ -90,6 +90,44 @@
     if (config.designSelection !== undefined) result.designSelection = designs.normalize(config.designSelection);
     return result;
   }
+  const linkFields = ["palette", "style", "target", "scope", "layout", "framework", "uiLibrary", "project"];
+  const fontFields = {bodyFont: "body", codeFont: "code", fontSource: "source"};
+  const selectionKeys = [...linkFields, ...Object.keys(fontFields), "selection", "catalogConfig", "icons", "concept", "designSelection"];
+  function hasSelectionFragment(params) {
+    return selectionKeys.some(key => params.has(key));
+  }
+  function restoreSelectionFragment(params, stored, defaults, catalog, fontCatalog, icons) {
+    function validate(value) {
+      if (!value || typeof value !== "object" || Array.isArray(value)) throw Error("Invalid selection");
+      const migrated = value.target === "existing-gate" ? {...value, target: "existing-app", scope: "dark-only"} : value;
+      return normalize(migrated, catalog, fontCatalog, icons);
+    }
+    let previous = defaults, recovery = "";
+    if (stored != null) {
+      try { previous = validate(stored); }
+      catch { recovery = "저장된 설정을 복원할 수 없어 기본값에서 시작합니다."; }
+    }
+    try {
+      if (params.has("selection") || params.has("catalogConfig")) {
+        const full = JSON.parse(params.get("selection") || params.get("catalogConfig") || "null");
+        return {config: validate(full), recovery: ""};
+      }
+      if (!hasSelectionFragment(params)) return {config: previous, recovery};
+      const candidate = {...previous, fonts: {...previous.fonts}};
+      for (const key of linkFields) if (params.has(key)) candidate[key] = params.get(key);
+      for (const [key, role] of Object.entries(fontFields)) {
+        if (params.has(key)) candidate.fonts[role] = params.get(key);
+      }
+      if (params.has("icons")) candidate.icons = params.get("icons").split(",").filter(Boolean);
+      if (params.has("concept")) candidate.designSelection = {
+        ...(previous.designSelection || designs.selection("studio")), concept: params.get("concept")
+      };
+      if (params.has("designSelection")) candidate.designSelection = JSON.parse(params.get("designSelection"));
+      return {config: validate(candidate), recovery};
+    } catch {
+      return {config: previous, recovery: "링크의 선택값을 읽을 수 없어 이전 설정을 유지했습니다."};
+    }
+  }
   function selected(config, catalog) {
     return {
       palette: catalog.palettes.find(function (p) { return p.id === config.palette; }),
@@ -381,7 +419,7 @@
     ].join("\n");
   }
   return {layouts: layouts, frameworks: frameworks, scopes: scopes, targets: targets,
-    fontSources: fontSources, iconPresets: iconPresets,
+    fontSources: fontSources, iconPresets: iconPresets, hasSelectionFragment, restoreSelectionFragment,
     libraryFiles: function(config,catalog) { return libraries.recipe(config,catalog).files; },
     motionCSS: motionCSS, defaults: defaults, normalize: normalize, profile: profile, themeCSS: themeCSS,
     styleCSS: styleCSS, fontCSS: fontCSS, designMD: designMD,

@@ -22,6 +22,76 @@ const os = require("node:os");
         .evaluate((el) => (el.open = true));
       await page.locator(`[data-component="${id}"]`).click();
     }
+    if (!only || only === "navigation-focus") {
+      const item = page.locator(".mock-nav .ps-nav-item").first();
+      await page.keyboard.press("Tab");
+      await item.focus();
+      assert(await item.evaluate((el) =>
+        el.matches(":focus-visible") && getComputedStyle(el).outlineStyle === "solid" &&
+        parseFloat(getComputedStyle(el).outlineWidth) >= 2,
+      ), "keyboard focus has a visible navigation outline");
+    }
+    if (!only || only === "treatments") {
+      for (const id of ["badge", "breadcrumb"]) {
+        await open(id);
+        const signatures = new Map();
+        for (const variant of ["soft", "outline", "solid"]) {
+          await page.locator(`[data-variant="${variant}"]`).click();
+          const items = page.locator("#detail-demo " + (id === "badge" ? ".sample-badge" : '[aria-current="page"]'));
+          for (const [index, signature] of (await items.evaluateAll(nodes => nodes.map(el => {
+            const css = getComputedStyle(el);
+            return [css.backgroundColor, css.color, css.border].join("/");
+          }))).entries()) {
+            if (!signatures.has(index)) signatures.set(index, new Set());
+            signatures.get(index).add(signature);
+          }
+        }
+        assert.equal(signatures.size, id === "badge" ? 8 : 2);
+        for (const variants of signatures.values()) assert.equal(variants.size, 3, id + " treatments differ in both modes");
+        const brief = await page.evaluate(() => PaletteWorkspace.outputs()["AGENT-TASK.md"]);
+        assert((id === "badge" ? /solid badges.*status foreground/i : /outline.*current segment/i).test(brief),
+          id + " handoff explains the component-specific treatment");
+        await page.keyboard.press("Escape");
+      }
+    }
+    if (!only || only === "overlay-motion") {
+      for (const [id, effect] of Object.entries({
+        dialog: "scale", drawer: "slide", menu: "drop", popover: "drop",
+        toast: "rise", tooltip: "fade", accordion: "expand",
+      })) {
+        await open(id);
+        if (id === "tooltip") {
+          await page.evaluate(() => PaletteCatalog.update({designSelection: {motion: "extended"}}));
+          assert.equal(await page.locator('#detail-demo .tip[data-static-tip]').first().evaluate(
+            el => getComputedStyle(el).animationName), "none", "the static tooltip sample stays still");
+        }
+        const pane = page.locator('#detail-demo [data-theme="dark"]');
+        const trigger = pane.locator(id === "accordion" ? "summary" : `[data-demo="${id}"]`).first();
+        const target = id === "accordion" ? pane.locator("details p") :
+          page.locator(id === "toast" ? ".toast-item" : id === "tooltip" ? "#detail-tooltip-dark" : "#demo-" + id);
+        for (const [motion, reduced, duration] of [
+          ["quick", false, "0.12s"], ["standard", false, "0.18s"], ["extended", false, "0.26s"],
+          ["extended", true, "0s"], ["none", false, "0s"],
+        ]) {
+          await page.evaluate(motion => PaletteCatalog.update({designSelection: { motion }}), motion);
+          await page.emulateMedia({reducedMotion: reduced ? "reduce" : "no-preference"});
+          await trigger.click();
+          assert(await target.isVisible(), id + " opens");
+          assert.deepEqual(await target.evaluate(el => {
+            const css = getComputedStyle(el);
+            return [css.animationName, css.animationDuration];
+          }), [duration === "0s" ? "none" : "ps-enter-" + effect, duration], id + " " + motion + (reduced ? " reduced" : ""));
+          if (id === "toast") await target.locator("[data-toast-dismiss]").click();
+          else if (id === "accordion") {
+            await trigger.click();
+            assert.equal(await target.evaluate(el => el.getAnimations().length), 0,
+              "closing the accordion resets its entrance animation before the next opening");
+          }
+          else await page.keyboard.press("Escape");
+        }
+        await page.keyboard.press("Escape");
+      }
+    }
     if (!only || only === "motion") {
       await open("button");
       for (const motion of ["none", "standard", "none"]) {

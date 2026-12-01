@@ -20,7 +20,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 64,
-      "pattern": "^[^<>\\\\n]{1,64}$"
+      "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _.-]{0,63}$"
     },
     "palette": {
       "type": "string",

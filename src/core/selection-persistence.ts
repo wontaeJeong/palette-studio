@@ -17,11 +17,8 @@ function read(storage: StorageSource, key: string): { value: unknown; failed: bo
 function initial(dependencies: SelectionDependencies): SelectionConfig {
   return normalizeSelection(dependencies, { ...dependencies.designs.sets[0].config, designSelection: dependencies.designs.selection('studio') });
 }
-function migrate(candidate: Record<string, unknown>): Record<string, unknown> {
-  return candidate.target === 'existing-gate' ? { ...candidate, target: 'existing-app', scope: 'dark-only' } : candidate;
-}
-function restoreView(dependencies: SelectionDependencies, params: URLSearchParams, storage: StorageSource): ViewSettings {
-  const saved = read(storage, 'palette-studio-view-v1').value;
+function restoreView(dependencies: SelectionDependencies, params: URLSearchParams, storage: StorageSource, currentView?: ViewSettings): ViewSettings {
+  const saved = currentView ?? read(storage, 'palette-studio-view-v1').value;
   const view = object(saved) ? saved : {};
   const mode = params.get('mode') || view.mode || 'split';
   const compare = params.get('compare') || view.compare || 'slate-indigo';
@@ -34,54 +31,28 @@ function restoreView(dependencies: SelectionDependencies, params: URLSearchParam
   };
 }
 
-export function restoreSelection(dependencies: SelectionDependencies, hash: string, storage?: StorageSource): { config: SelectionConfig; view: ViewSettings; recovery: string } {
+export function isStudioFragment(dependencies: SelectionDependencies, params: URLSearchParams): boolean {
+  return dependencies.core.hasSelectionFragment(params) || ['mode', 'compare', 'compareMode'].some(key => params.has(key));
+}
+
+export function restoreSelection(dependencies: SelectionDependencies, hash: string, storage?: StorageSource, current?: { config: SelectionConfig; view: ViewSettings }): { config: SelectionConfig; view: ViewSettings; recovery: string } {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
-  const view = restoreView(dependencies, params, storage);
-  let recovery = '';
-  try {
-    let candidate: Record<string, unknown>;
-    if (params.has('selection') || params.has('catalogConfig')) {
-      const parsed: unknown = JSON.parse(params.get('selection') || params.get('catalogConfig') || 'null');
-      if (!object(parsed)) throw Error('Invalid selection');
-      candidate = parsed;
-    } else {
-      const saved = read(storage, selectionKey);
-      if (saved.failed) recovery = '저장된 선택을 읽지 못했습니다. 링크의 선택값을 우선 사용합니다.';
-      const old = read(storage, 'palette-studio-v1').value;
-      const legacy = object(old) ? old : {};
-      const defaults = initial(dependencies);
-      const stored = saved.value || {
-        ...defaults,
-        ...legacy,
-        fonts: { body: legacy.bodyFont || defaults.fonts.body, code: legacy.codeFont || defaults.fonts.code, source: legacy.fontSource || defaults.fonts.source },
-      };
-      if (!object(stored)) {
-        candidate = { ...defaults };
-        recovery = '저장된 설정을 복원할 수 없어 기본값에서 시작합니다. 링크의 선택값을 우선 사용합니다.';
-      } else {
-        try { candidate = { ...normalizeSelection(dependencies, migrate(stored)) }; }
-        catch {
-          candidate = { ...defaults };
-          recovery = '저장된 설정이 오래되어 기본값을 복원했습니다. 링크의 선택값을 우선 사용합니다.';
-        }
-      }
-      for (const key of ['palette', 'style', 'target', 'scope', 'layout', 'framework', 'uiLibrary', 'project']) {
-        if (params.has(key)) candidate[key] = params.get(key);
-      }
-      candidate = migrate(candidate);
-      const selectedFonts = object(candidate.fonts) ? { ...candidate.fonts } : {};
-      for (const [key, name] of [['bodyFont', 'body'], ['codeFont', 'code'], ['fontSource', 'source']]) {
-        if (params.has(key)) selectedFonts[name] = params.get(key);
-      }
-      candidate.fonts = selectedFonts;
-      if (params.has('icons')) candidate.icons = (params.get('icons') || '').split(',').filter(Boolean);
-      if (params.has('concept')) candidate.designSelection = { ...(object(candidate.designSelection) ? candidate.designSelection : dependencies.designs.selection('studio')), concept: params.get('concept') };
-      if (params.has('designSelection')) candidate.designSelection = JSON.parse(params.get('designSelection') || 'null') as unknown;
-    }
-    return { config: normalizeSelection(dependencies, candidate), view, recovery };
-  } catch {
-    return { config: initial(dependencies), view, recovery: '저장된 선택을 읽지 못해 기본 세트를 표시합니다.' };
+  const defaults = initial(dependencies);
+  const view = restoreView(dependencies, params, storage, current?.view);
+  const { core, palettes, fonts, icons, designs } = dependencies;
+  const saved = current ? {value: current.config, failed: false} : read(storage, selectionKey);
+  let base = saved.value;
+  if (base == null) {
+    const legacy = read(storage, 'palette-studio-v1').value;
+    if (object(legacy)) base = {
+      ...defaults, ...legacy,
+      fonts: {body: legacy.bodyFont || defaults.fonts.body, code: legacy.codeFont || defaults.fonts.code, source: legacy.fontSource || defaults.fonts.source},
+    };
   }
+  const restored = core.restoreSelectionFragment(params, base, defaults, palettes, fonts, icons);
+  const config = {...restored.config, designSelection: restored.config.designSelection ?? designs.selection('studio')};
+  const readError = saved.failed && !params.has('selection') && !params.has('catalogConfig');
+  return { config, view, recovery: restored.recovery || (readError ? '저장된 선택을 읽지 못했습니다. 링크의 선택값을 우선 사용합니다.' : '') };
 }
 
 export function serializeSelectionURL(url: string | URL, config: SelectionSnapshot, view: ViewSettings): string {

@@ -126,8 +126,10 @@ for (const value of ['broken', '[]', '42', '"text"', '{"palette":"missing"}']) t
   const result = restoreSelection(deps, '#palette=warm-sage', storage({ 'palette-studio-handoff-v1': value }));
   assert.equal(result.config.palette, 'warm-sage'); assert.equal(result.config.project, 'My Web App'); assert.ok(result.recovery);
 });
-for (const hash of ['#selection=%7B', '#selection=null', '#selection=[]', '#selection=%25', '#palette=%E0%A4%A', '#designSelection=%7B']) test(`malformed fragment ${hash} returns a usable default selection`, () => {
-  const result = restoreSelection(deps, hash, stored(initial())); assert.deepEqual(result.config, initial()); assert.ok(result.recovery);
+for (const hash of ['#selection=%7B', '#selection=null', '#selection=[]', '#selection=%25', '#palette=%E0%A4%A', '#designSelection=%7B']) test(`malformed fragment ${hash} retains the last valid selection`, () => {
+  const saved = { ...initial(), project: 'Saved Project', palette: 'warm-sage', scope: 'dark-only' };
+  const result = restoreSelection(deps, hash, stored(saved)); assert.deepEqual(result.config, saved); assert.ok(result.recovery);
+  const noBackup = restoreSelection(deps, hash); assert.deepEqual(noBackup.config, initial());
 });
 for (const broken of [() => { throw Error('blocked getter'); }, { getItem() { throw Error('blocked read'); }, setItem() { throw Error('blocked write'); } }]) test('storage access failures preserve valid link and return a save failure', () => {
   const result = restoreSelection(deps, '#palette=warm-sage', broken); assert.equal(result.config.palette, 'warm-sage'); assert.ok(result.recovery);

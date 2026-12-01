@@ -128,7 +128,7 @@
         '<nav class="sample-actions" aria-label="페이지"><button type="button" class="sample-button" data-page="prev" aria-label="이전 페이지" disabled>‹</button><span class="sample-badge sample-emphasis" aria-current="page" data-page-number>1 / 3</span><button type="button" class="sample-button" data-page="next" aria-label="다음 페이지">›</button></nav>',
       card: '<article class="sample-box"><h4 class="sample-emphasis">샘플 프로젝트</h4><p>담당 팀: Product Team</p><span class="sample-badge">멤버 3명</span></article>',
       badge:
-        '<div class="sample-actions">' +
+        '<div class="sample-actions sample-status-badges">' +
         [
           ["success", "circle-check", "완료"],
           ["review", "clock", "검토"],
@@ -147,7 +147,7 @@
           .join("") +
         "</div>",
       accordion:
-        '<details class="sample-box"><summary class="sample-emphasis">어떻게 시작하나요?</summary><p>세트를 고르고 프로젝트에 필요한 요소를 확인하세요.</p></details>',
+        '<details class="sample-box"><summary class="sample-emphasis">어떻게 시작하나요?</summary><p class="ps-motion-expand">세트를 고르고 프로젝트에 필요한 요소를 확인하세요.</p></details>',
       empty:
         '<div class="sample-empty"><span class="empty-symbol">' +
         window.PaletteComponentDemos.icon("folder-open") +

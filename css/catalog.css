@@ -532,6 +532,10 @@ input[type="checkbox"]:not(.sample-switch) {
   text-align: left;
   border: 0;
 }
+/* Closed native details can retain a finished animation on their contents. */
+details.sample-box:not([open]) > .ps-motion-expand {
+  display: none;
+}
 .sample-crumbs {
   display: flex;
   flex-wrap: wrap;
@@ -539,6 +543,17 @@ input[type="checkbox"]:not(.sample-switch) {
   list-style: none;
   padding: 0;
   margin: 0;
+}
+.treatment.outline .sample-crumbs [aria-current="page"] {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-line-strong);
+}
+.sample-crumbs [aria-current="page"] {
+  padding-inline: 4px;
+  font-weight: 600;
+}
+.treatment.solid .sample-crumbs [aria-current="page"]::before {
+  color: inherit;
 }
 .sample-crumbs li + li:before {
   content: "/";
@@ -1433,6 +1448,25 @@ footer {
   background: var(--color-status-failed);
   color: var(--color-status-failed-text);
   border-color: var(--color-status-failed-line);
+}
+.treatment.outline .sample-status-badges .sample-badge {
+  background: var(--color-canvas);
+  border-width: 2px;
+}
+.treatment.solid .sample-status-badges .sample-badge {
+  color: var(--color-canvas);
+}
+.treatment.solid .sample-status-badges .sample-success {
+  background: var(--color-status-passed-text);
+}
+.treatment.solid .sample-status-badges .sample-review {
+  background: var(--color-status-review-text);
+}
+.treatment.solid .sample-status-badges .sample-rejected {
+  background: var(--color-status-rejected-text);
+}
+.treatment.solid .sample-status-badges .sample-failed {
+  background: var(--color-status-failed-text);
 }
 .sample-danger {
   background: var(--color-danger-subtle);

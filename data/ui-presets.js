@@ -53,7 +53,7 @@
       m.id +
       "), easing cubic-bezier(0.2, 0, 0, 1), movement " +
       m.distance +
-      "px. Use rise for a bottom toast, fade for saved status, drop for a notification menu, from-left for a left drawer, scale for a dialog and reveal for an inline preview. Respect prefers-reduced-motion: reduce with no transition or animation. Preserve focus, state and content visibility; no infinite decorative animation. Use selected-motion.css or map these values to the existing motion system."
+      "px. Use rise for a bottom toast, fade for saved status, drop for a notification menu, from-left for a left drawer, scale for a dialog and reveal for an inline preview. Use slide for a right drawer, fade for a tooltip and expand for accordion content. Respect prefers-reduced-motion: reduce with no transition or animation. Preserve focus, state and content visibility; no infinite decorative animation. Use selected-motion.css or map these values to the existing motion system."
     );
   }
   // slide and expand remain public classes for projects with earlier handoffs.
@@ -75,13 +75,13 @@
     const scope = `[data-ps-motion="${id}"]`;
     const classes = Object.keys(effects).map((effect) => ".ps-motion-" + effect);
     return [
-      `/* Add ${scope} to the container. Apply a ps-motion-* class to the entering element. */`,
+      `/* Add ${scope} to the container. Apply a ps-motion-* class to the entering element, including a portal root carrying its own motion scope. */`,
       `${scope} { --ps-motion-duration: ${preset.duration}ms; --ps-motion-distance: ${preset.distance}px; --ps-motion-ease: cubic-bezier(0.2, 0, 0, 1); }`,
       ...Object.entries(effects).map(([effect, [from, to]]) => {
         const animation = preset.duration ? `ps-enter-${effect} var(--ps-motion-duration) var(--ps-motion-ease) both` : "none";
-        return `${scope} .ps-motion-${effect} { animation: ${animation}; }\n@keyframes ps-enter-${effect} { from { ${from}; } to { ${to}; } }`;
+        return `${scope}.ps-motion-${effect}, ${scope} .ps-motion-${effect} { animation: ${animation}; }\n@keyframes ps-enter-${effect} { from { ${from}; } to { ${to}; } }`;
       }),
-      `@media (prefers-reduced-motion: reduce) { ${scope} :is(${classes.join(", ")}) { animation: none; transition: none; } }`,
+      `@media (prefers-reduced-motion: reduce) { ${scope}:is(${classes.join(", ")}), ${scope} :is(${classes.join(", ")}) { animation: none; transition: none; } }`,
       "",
     ].join("\n");
   }

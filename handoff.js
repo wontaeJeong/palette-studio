@@ -9,7 +9,10 @@
   const esc = (x) => String(x).replace(/[&<>"']/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const readSaved = (key) => {
-    try { return JSON.parse(localStorage.getItem(key) || "{}"); }
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "null");
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    }
     catch (_) { return {}; }
   };
   const main = readSaved("palette-studio-v1");
@@ -19,35 +22,26 @@
   const initial = core.defaults(catalog, fonts, icons);
   const primary = {
     palette: main.palette || initial.palette, style: main.style || initial.style,
-    target: main.target === "existing-gate" ? "existing-app" : (main.target || initial.target), scope: main.scope || initial.scope,
+    target: main.target || initial.target, scope: main.scope || initial.scope,
     fonts: { body: main.bodyFont || initial.fonts.body,
       code: main.codeFont || initial.fonts.code,
       source: main.fontSource || initial.fonts.source },
     icons: initial.icons
   };
-  if (main.target === "existing-app") primary.layout = "existing";
+  if (main.target === "existing-app" || main.target === "existing-gate") primary.layout = "existing";
   if (icons.some((item) => item.name === iconSaved.selected) &&
       !primary.icons.includes(iconSaved.selected))
     primary.icons = primary.icons.concat([iconSaved.selected]);
-  const candidates = { ...initial, ...primary, ...saved, fonts: {
+  const previous = { ...initial, ...primary, ...saved, fonts: {
     ...initial.fonts, ...primary.fonts, ...(saved.fonts || {})
   }};
-  for (const key of ["palette", "style", "target", "scope", "layout", "framework", "uiLibrary", "project"]) {
-    if (hash.has(key)) candidates[key] = hash.get(key);
+  let config, recovery;
+  function restore(params, previous) {
+    const result = core.restoreSelectionFragment(params, previous, initial, catalog, fonts, icons);
+    config = result.config;
+    recovery = result.recovery;
   }
-  for (const [urlKey, fontKey] of [["bodyFont", "body"], ["codeFont", "code"], ["fontSource", "source"]]) {
-    if (hash.has(urlKey)) candidates.fonts[fontKey] = hash.get(urlKey);
-  }
-  if (hash.has("icons")) candidates.icons = hash.get("icons").split(",").filter(Boolean);
-  if (hash.has("catalogConfig")) {
-    try { Object.assign(candidates, JSON.parse(hash.get("catalogConfig"))); } catch (_) {}
-  }
-  if (hash.has("designSelection")) {
-    try { candidates.designSelection = JSON.parse(hash.get("designSelection")); } catch (_) {}
-  }
-  let config;
-  try { config = core.normalize(candidates, catalog, fonts, icons); }
-  catch (_) { config = core.normalize(initial, catalog, fonts, icons); }
+  restore(hash, previous);
   let mode = "split", iconQuery = "", noticeTimer;
   const selects = {
     "ah-palette": "palette", "ah-style": "style", "ah-layout": "layout",
@@ -96,9 +90,10 @@
       toast(success ? "복사했습니다." : "복사가 제한됩니다. 저장 버튼을 이용하세요.");
     }
   }
-  function persist() {
+  function persist(preserveAnchor) {
     try { localStorage.setItem("palette-studio-handoff-v1", JSON.stringify(config)); }
     catch (_) {}
+    if (preserveAnchor) return;
     const params = new URLSearchParams();
     for (const key of ["palette", "style", "layout", "target", "scope", "framework", "uiLibrary", "project"]) {
       params.set(key, config[key]);
@@ -153,7 +148,7 @@
     document.querySelectorAll("[data-mode]").forEach((button) =>
       button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
   }
-  function render() {
+  function render(preserveAnchor = false) {
     const fields = {
       "ah-project": config.project, "ah-palette": config.palette,
       "ah-style": config.style, "ah-layout": config.layout,
@@ -168,8 +163,10 @@
     $("ah-library-files").innerHTML=Object.keys(core.libraryFiles(config,catalog)).map(name=>`<button type="button" data-export="${name}">${name} 저장</button>`).join("");
     $("ah-library-note").textContent=window.PaletteUILibraries.summary(config);
     $("ah-markdown-preview").textContent = doc(config);
-    $("ah-error").hidden = true;
-    persist();
+    $("ah-error").hidden = !recovery;
+    if (recovery) $("ah-error").textContent = recovery;
+    recovery = "";
+    persist(preserveAnchor);
   }
   function change(input) {
     try {
@@ -234,5 +231,11 @@
     getConfig: () => JSON.parse(JSON.stringify(config)),
     outputs: () => exportsFor(config)
   };
-  render();
+  window.addEventListener("hashchange", () => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    if (!core.hasSelectionFragment(params)) return;
+    restore(params, config);
+    render();
+  });
+  render(Boolean(location.hash) && !core.hasSelectionFragment(hash));
 })();

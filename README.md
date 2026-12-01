@@ -127,7 +127,7 @@ node scripts/create-design-handoff.cjs --config handoff-config.json --out design
 node scripts/create-design-handoff.cjs --config handoff-config.json --out design/handoff --check
 ```
 
-`--check`는 파일을 수정하지 않고 생성 결과와 기존 파일의 차이를 검사합니다.
+`--check`는 파일을 수정하지 않고 누락·변경된 파일과 현재 선택에서 제외된 생성물을 검사합니다. 같은 폴더에 다시 생성할 때 CLI는 `.palette-studio-files.json`에 기록한 이전 생성물만 정리합니다. 과거 버전의 폴더는 기존 디자인 프로필로 소유 목록을 복원합니다. 제외된 생성물을 직접 편집했다면 갱신 전에 다른 이름으로 보관하세요.
 
 ## 현재 화면
 

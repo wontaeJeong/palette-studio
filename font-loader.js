@@ -29,7 +29,13 @@
     if(cache.has(key))return cache.get(key);
     let input=source==='local'?embeddedBuffer(item.local):null;
     if(!input){const url=source==='cdn'?item.cdn:new URL(item.local,document.baseURI).href;input='url('+JSON.stringify(url)+')';}
-    const loaded=await withTimeout(new FontFace(family,input,{weight:item.weight,style:'normal',display:'swap',...(item.unicodeRange?{unicodeRange:item.unicodeRange}:{})}).load());cache.set(key,loaded);return loaded;
+    const pending=withTimeout(new FontFace(family,input,{weight:item.weight,style:'normal',display:'swap',...(item.unicodeRange?{unicodeRange:item.unicodeRange}:{})}).load());
+    cache.set(key,pending);
+    try { return await pending; }
+    catch (error) {
+      if(cache.get(key)===pending)cache.delete(key);
+      throw error;
+    }
   }
   async function loadFont(font,config,token){
     const role=font.role;
@@ -53,12 +59,33 @@
     return JSON.parse(JSON.stringify(status));
   }
   function intersects(range,text){if(!range)return true;const points=[...text].map(c=>c.codePointAt(0));return range.split(',').some(segment=>{const s=segment.trim().replace(/^U\+/i,''),parts=s.split('-'),low=parseInt(parts[0].replace(/\?/g,'0'),16),high=parseInt((parts[1]||parts[0]).replace(/\?/g,'F'),16);return points.some(p=>p>=low&&p<=high);});}
-  async function preview(font,source,text){
+  async function sample(font,source,text){
     const family='Palette Sample '+font.id+' '+source;
-    if(source==='system')return {source:'system',family:font.role==='body'?sans:mono};
-    const sampleFaces=font.faces.filter(item=>{const weights=item.weight.split(/\s+/).map(Number);return weights[0]<=400&&(weights.at(-1)||400)>=400&&intersects(item.unicodeRange,text);});
-    for(const location of (source==='cdn-first'?['cdn','local']:['local']))try{const loaded=await Promise.all(sampleFaces.map(item=>face(font,item,location,family)));loaded.forEach(f=>document.fonts.add(f));return {source:location==='local'&&window.PALETTE_EMBEDDED_FONTS?'embedded':location,family:JSON.stringify(family)+', '+(font.role==='body'?sans:mono)};}catch{}
-    return {source:'system',family:font.role==='body'?sans:mono};
+    const sampleFaces=font.faces.filter(item=>{
+      const weights=item.weight.split(/\s+/).map(Number);
+      return weights[0]<=400 && weights.at(-1)>=400 && intersects(item.unicodeRange,text);
+    });
+    for(const location of (source==='cdn-first'?['cdn','local']:['local'])){
+      try {
+        const loaded=await Promise.all(sampleFaces.map(item=>face(font,item,location,family)));
+        loaded.forEach(f=>document.fonts.add(f));
+        return {source:location==='local'&&window.PALETTE_EMBEDDED_FONTS?'embedded':location,family:JSON.stringify(family)};
+      } catch {}
+    }
+    return null;
+  }
+  async function preview(font,source,text){
+    const system={source:'system',family:font.role==='body'?sans:mono};
+    if(source==='system')return system;
+    const primary=await sample(font,source,text);
+    if(!primary)return system;
+    const families=[primary.family];
+    if(font.korean===false && /\p{Script=Hangul}/u.test(text)){
+      const fallback=resolve(font.role==='body'?'pretendard':'d2coding',font.role);
+      const korean=await sample(fallback,source,text);
+      if(korean)families.push(korean.family);
+    }
+    return {source:primary.source,family:[...families,system.family].join(', ')};
   }
   window.PaletteFonts={choices,resolve,apply,css,snapshot,preview,getStatus:()=>JSON.parse(JSON.stringify(status)),retry(config){cache.clear();return apply(config);}};
 })();

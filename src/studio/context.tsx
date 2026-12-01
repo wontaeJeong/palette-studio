@@ -10,6 +10,7 @@ import React, {
 import { flushSync } from "react-dom";
 import { createSelectionStore } from "../core/selection-store";
 import {
+  isStudioFragment,
   restoreSelection,
   persistSelection,
   serializeSelectionURL,
@@ -64,6 +65,8 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
     [status, setStatus] = useState(""),
     [saveStatus, setSaveStatus] = useState(""),
     [expanded, setExpanded] = useState(false);
+  const recovery = useRef(restored.recovery);
+  const preserveInitialAnchor = useRef(Boolean(location.hash) && !isStudioFragment(dependencies, new URLSearchParams(location.hash.slice(1))));
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const notice = useCallback((s: string) => {
     clearTimeout(timer.current);
@@ -75,6 +78,19 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
     (patch: SelectionPatch) => store.update(patch),
     [],
   );
+  useLayoutEffect(() => {
+    const followLink = () => {
+      if (!isStudioFragment(dependencies, new URLSearchParams(location.hash.slice(1)))) return;
+      const next = restoreSelection(dependencies, location.hash, () => localStorage, { config: store.getConfig(), view });
+      recovery.current = next.recovery;
+      flushSync(() => {
+        setView(next.view);
+        store.replace(next.config);
+      });
+    };
+    window.addEventListener("hashchange", followLink);
+    return () => window.removeEventListener("hashchange", followLink);
+  }, [view]);
   const fontKey = JSON.stringify(config.fonts);
   useLayoutEffect(() => {
     fontsReady = fontLoader.apply({
@@ -96,16 +112,18 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
   useLayoutEffect(() => {
     const saved = persistSelection(() => localStorage, store.getConfig());
     setSaveStatus(
-      saved.saved ? restored.recovery || "자동 저장됨" : saved.message,
+      saved.saved ? recovery.current || "자동 저장됨" : saved.message,
     );
     try {
       localStorage.setItem("palette-studio-view-v1", JSON.stringify(view));
-      history.replaceState(
-        null,
-        "",
-        serializeSelectionURL(location.href, store.getConfig(), view),
-      );
     } catch {}
+    if (!preserveInitialAnchor.current) {
+      try {
+        history.replaceState(null, "", serializeSelectionURL(location.href, config, view));
+      } catch {}
+    }
+    preserveInitialAnchor.current = false;
+    recovery.current = "";
     window.dispatchEvent(
       new CustomEvent("palette-selection", { detail: store.getConfig() }),
     );

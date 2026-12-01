@@ -61,6 +61,8 @@ export interface FontCatalog { defaults: { body: string; code: string; source: s
 export interface IconEntry { name: string }
 export type CanonicalConfig = Omit<SelectionConfig, 'designSelection'> & { designSelection?: DesignSelection };
 export interface SelectionCore {
+  hasSelectionFragment(params: URLSearchParams): boolean;
+  restoreSelectionFragment(params: URLSearchParams, stored: unknown, defaults: CanonicalConfig, palettes: PaletteCatalog, fonts: FontCatalog, icons: readonly IconEntry[]): { config: CanonicalConfig; recovery: string };
   normalize(input: unknown, palettes: PaletteCatalog, fonts: FontCatalog, icons: readonly IconEntry[]): CanonicalConfig;
   defaults(palettes: PaletteCatalog, fonts: FontCatalog, icons: readonly IconEntry[]): CanonicalConfig;
 }

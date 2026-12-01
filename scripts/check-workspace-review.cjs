@@ -196,6 +196,23 @@ async function checkWorkspaceReview(browser) {
       );
     },
   );
+  await check("mobile swatches mirror each preview pane", async (page) => {
+    await page.setViewportSize({ width: 320, height: 750 });
+    await page.locator("#toggle-preview").click();
+    for (const mode of ["light", "dark", "split", "compare"]) {
+      await page.selectOption("#preview-mode", mode);
+      if (mode === "compare") {
+        await page.selectOption("#compare-mode", "dark");
+        await page.selectOption("#compare-palette", "warm-sage");
+      }
+      const readScopes = (elements) => elements.map(el => [el.dataset.palette, el.dataset.theme]);
+      const panes = await page.locator("[data-project-preview]").evaluateAll(readScopes);
+      await page.locator("#toggle-preview").click();
+      assert.deepEqual(await page.locator("#compact-preview > span").evaluateAll(readScopes), panes);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.locator("#toggle-preview").click();
+    }
+  });
   await check("font choices recover from system delivery", async (page) => {
     await page.locator("#typography-options > summary").click();
     for (const role of ["body", "code"]) {

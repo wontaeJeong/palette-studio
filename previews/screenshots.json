@@ -40,6 +40,7 @@
     "scripts/bundle.py",
     "assets/studio.js",
     "sample-markup.js",
+    "motion-gallery.js",
     "index.html",
     "app.js",
     "css/studio.css",
@@ -104,7 +105,7 @@
     "data/icon-parts/system-extra.js",
     "data/icon-parts/system.js"
   ],
-  "sourceHash": "57c3c4426788afcc6dcc4b837daded918f7d665c5d54b4475c6cd9f342350a45",
+  "sourceHash": "9f155a42633530469dac85974576c61033a8e788d7cdf5bbf3b3ae4b1fcb1b92",
   "screenshots": [
     {
       "path": "studio-overview-light.png",
@@ -152,8 +153,8 @@
       "path": "studio-kpi-layouts-gallery.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 226159,
-      "sha256": "ac483bdb890e33f7d28662b356198bf263193c8ccfd915dea2efe4a5e42826f3"
+      "bytes": 226157,
+      "sha256": "0fa52568823719e1531096777b477217465a126d1a625f2d1c21e33c9210d998"
     },
     {
       "path": "studio-kpi-layouts-distribution.png",
@@ -173,8 +174,8 @@
       "path": "studio-navigation-desktop.png",
       "width": 1440,
       "height": 1100,
-      "bytes": 123676,
-      "sha256": "5ae1f38bdd14854f523f7d3c71121fd3d8117aed0ef9431a1601f4bc8e69da7b"
+      "bytes": 125013,
+      "sha256": "5d14b3783733cc5ea567cbd4bbdbc8330c09f1a870425518ff26da2f8780b809"
     },
     {
       "path": "studio-navigation-mobile.png",
@@ -271,15 +272,15 @@
       "path": "design-catalog-layout.png",
       "width": 1440,
       "height": 1200,
-      "bytes": 113592,
-      "sha256": "854a2f0782f8f3731d1fadbeb78ff87600b8a8b40fbb5c61011bb05e7c6b0488"
+      "bytes": 113507,
+      "sha256": "1b8e394c7dd669287ecc3d41665d21703845248145c6ab39c2270d1c177e4847"
     },
     {
       "path": "design-catalog-motion.png",
       "width": 1440,
       "height": 1200,
-      "bytes": 91287,
-      "sha256": "cb4b7ab473bbac4446bb0d36c120b72705617daa48a7ddd167a1d763b2ac922c"
+      "bytes": 127582,
+      "sha256": "ec01c34e0e3ace945a4ea8f327108e0386a3f22bb5ce6a0c3b5230178577567d"
     },
     {
       "path": "design-catalog-ui-dark.png",
@@ -292,8 +293,8 @@
       "path": "design-catalog-mobile.png",
       "width": 390,
       "height": 22589,
-      "bytes": 1379726,
-      "sha256": "404b59ae455347d2271b726e161bffe1a1d37a48ee220d978d609ab778965d73"
+      "bytes": 1379663,
+      "sha256": "0065c561557787030c3d4acc3b6122a7ddb71103e0ad777d3a1db8c832c765d6"
     },
     {
       "path": "studio-concepts-desktop.png",

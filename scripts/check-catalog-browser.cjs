@@ -140,22 +140,21 @@ const { pathToFileURL } = require("node:url");
       2,
     );
     await page.selectOption("#catalog-motion", "extended");
-    await page
-      .locator('[data-motion-play="slide"][data-motion-mode="light"]')
-      .click();
-    assert.equal(
-      await page
-        .locator("#motion-light-slide")
-        .evaluate((el) => getComputedStyle(el).animationName),
-      "ps-enter-slide",
-    );
+    const cards = page.locator("#motion-preview .mp-card");
+    assert.equal(await cards.count(), 6);
+    await page.getByLabel("느리게 보기 (¼배속)").check();
+    for (const card of await cards.all()) {
+      const button = card.locator("[data-motion-play]");
+      const effect = await button.getAttribute("data-motion-play");
+      await button.click();
+      const animations = await card.locator(".mp-target").evaluateAll(nodes =>
+        nodes.map(node => [getComputedStyle(node).animationName, getComputedStyle(node).animationDuration]));
+      assert.deepEqual(animations, Array(2).fill(["ps-enter-" + effect, "1.04s"]));
+    }
     await page.emulateMedia({ reducedMotion: "reduce" });
-    assert.equal(
-      await page
-        .locator("#motion-light-slide")
-        .evaluate((el) => getComputedStyle(el).animationName),
-      "none",
-    );
+    assert(await page.locator("#motion-preview .mp-reduced").isVisible());
+    assert(await cards.locator(".mp-target").evaluateAll(nodes =>
+      nodes.every(node => getComputedStyle(node).animationName === "none")));
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.selectOption("#catalog-palette", "warm-sage");
     assert.equal(

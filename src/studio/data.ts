@@ -188,6 +188,10 @@ declare global {
       ): Promise<{ source: string; family: string }>;
       getStatus(): FontStatus;
     };
+    PaletteMotionGallery: {
+      markup(config: SelectionSnapshot): string;
+      replay(target: Element): void;
+    };
     PaletteSampleMarkup: {
       demo(
         id: string,

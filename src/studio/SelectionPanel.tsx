@@ -379,62 +379,11 @@ export function SelectionPanel({ copy }: { copy: (text: string) => void }) {
             </p>
           </details>
           <details id="motion-options" ref={motion}>
-            <summary>전환 미리보기</summary>
-            <div id="motion-preview">
-              {["light", "dark"].map((mode) => (
-                <div
-                  key={mode}
-                  className="preview-pane"
-                  data-theme={mode}
-                  data-palette={config.palette}
-                  data-style={config.style}
-                  data-concept={selection.concept}
-                  data-ps-motion={selection.motion}
-                >
-                  <span className="pane-label">
-                    {mode === "light" ? "라이트" : "다크"}
-                  </span>
-                  <div
-                    className="motion-effects"
-                    data-ps-motion={selection.motion}
-                  >
-                    {[
-                      ["fade", "페이드"],
-                      ["slide", "이동"],
-                      ["scale", "확대"],
-                      ["expand", "펼치기"],
-                    ].map(([id, label]) => (
-                      <div key={id}>
-                        <span>{label}</span>
-                        <div className="motion-stage">
-                          <div
-                            className="motion-tile"
-                            id={"motion-" + mode + "-" + id}
-                          >
-                            예시
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          data-motion-play={id}
-                          data-motion-mode={mode}
-                          onClick={() => {
-                            const tile = document.getElementById(
-                              "motion-" + mode + "-" + id,
-                            )!;
-                            tile.className = "motion-tile";
-                            void tile.offsetWidth;
-                            tile.classList.add("ps-motion-" + id);
-                          }}
-                        >
-                          재생
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <summary>애니메이션 팔레트 · 6종</summary>
+            <div id="motion-preview"
+              onClick={(event) => window.PaletteMotionGallery.replay(event.target as Element)}
+              dangerouslySetInnerHTML={{ __html: window.PaletteMotionGallery.markup(config) }}
+            />
           </details>
           <style id="selected-motion-preview">{core.motionCSS(config)}</style>
         </div>

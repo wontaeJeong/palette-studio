@@ -21,6 +21,12 @@ for (const motion of designs.motionPresets) {
   );
   assert(core.motionCSS(config).includes(motion.duration + "ms"));
   assert(core.motionCSS(config).includes("prefers-reduced-motion: reduce"));
+  for (const id of ["rise", "fade", "drop", "from-left", "scale", "reveal", "slide", "expand"]) {
+    const css = core.motionCSS(config);
+    const animation = motion.id === "none" ? "none" : "ps-enter-" + id;
+    assert(css.includes(`.ps-motion-${id} { animation: ${animation}`), id + " export");
+    assert(css.split("@media (prefers-reduced-motion: reduce)")[1].includes(".ps-motion-" + id));
+  }
   assert(core.agentTask(config, catalog).includes("Navigation layout:"));
 }
 assert.throws(

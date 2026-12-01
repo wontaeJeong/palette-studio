@@ -32,7 +32,7 @@ const os = require("node:os");
           const durations = await page.locator(scope + " .preview-pane").evaluateAll(
             (nodes) => nodes.map((el) => getComputedStyle(el).getPropertyValue("--concept-duration")),
           );
-          assert.equal(durations.length, 2);
+          assert.equal(durations.length, scope === "#motion-preview" ? 12 : 2);
           assert(durations.every((value) => motion === "none" ? parseFloat(value) === 0 : parseFloat(value) > 0), scope + " honors selected " + motion + " motion");
         }
         for (const scope of ["#component-grid", "#detail-demo"]) {

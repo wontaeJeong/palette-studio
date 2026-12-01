@@ -87,7 +87,19 @@ function legacyOwnership(output) {
   if (!fs.existsSync(previous)) return new Map();
   const profile = JSON.parse(read(previous));
   const old = handoff.normalize({ ...profile, icons: profile.icons?.names }, catalog, fonts, iconCatalog);
-  return optionalFiles(old);
+  const owned = optionalFiles(old);
+  // Older generators could overwrite the profile while leaving the previous
+  // recipe and unrelated-looking SVGs behind. Their provenance is now lost.
+  for (const [name, signature] of [
+    ["library-theme.ts", "/* Selected HEX branches only."],
+    ["shadcn-tokens.css", "/* shadcn/ui is a copied-component recipe for "],
+  ]) {
+    if (owned.has(name)) continue;
+    const target = outputPath(output, name);
+    if (fs.existsSync(target) && read(target).startsWith(signature))
+      throw Error("Mixed legacy handoff contains " + name + "; regenerate into an empty directory to preserve untracked assets.");
+  }
+  return owned;
 }
 
 // Validate ownership records against the catalog before resolving any paths.

@@ -99,6 +99,21 @@ try {
   fs.writeFileSync(path.join(reused, "icons", "house.svg"), previousIcon);
   assert.notEqual(spawnSync(process.execPath, [...narrow, "--check"], { cwd: root }).status, 0, "check detects a leftover generated icon");
   assert.deepEqual(fs.readFileSync(path.join(reused, "icons", "house.svg")), previousIcon, "check is read-only");
+  fs.unlinkSync(path.join(reused, "icons", "house.svg"));
+  const journal = path.join(reused, ".palette-studio-files.json");
+  const inventory = fs.readFileSync(journal);
+  fs.unlinkSync(journal);
+  const oldRecipe = path.join(reused, "shadcn-tokens.css");
+  fs.writeFileSync(oldRecipe, core.libraryFiles({ ...defaults, uiLibrary: "base-ui" }, catalog)["shadcn-tokens.css"]);
+  for (const args of [narrow, [...narrow, "--check"]]) {
+    const mixed = spawnSync(process.execPath, args, { cwd: root, encoding: "utf8" });
+    assert.notEqual(mixed.status, 0, "do not approve a legacy folder already mixed by an older generator");
+    assert.match(mixed.stderr, /legacy.*empty directory/i);
+  }
+  assert(fs.existsSync(oldRecipe));
+  assert(!fs.existsSync(journal));
+  fs.unlinkSync(oldRecipe);
+  fs.writeFileSync(journal, inventory);
   const retiredIcon = path.join(reused, "icons", "house.svg");
   fs.writeFileSync(retiredIcon, "user-edited icon");
   const conflict = spawnSync(process.execPath, narrow, { cwd: root, encoding: "utf8" });

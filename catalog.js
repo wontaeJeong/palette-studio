@@ -443,34 +443,7 @@
       shell(selection.navigation),
     );
     $("selected-motion-preview").textContent = core.motionCSS(config);
-    $("motion-preview").innerHTML = paired(
-      (mode) =>
-        '<div class="motion-effects" data-ps-motion="' +
-        selection.motion +
-        '">' +
-        [
-          ["fade", "페이드"],
-          ["slide", "이동"],
-          ["scale", "확대"],
-          ["expand", "펼치기"],
-        ]
-          .map(
-            ([id, label]) =>
-              "<div><span>" +
-              label +
-              '</span><div class="motion-stage"><div class="motion-tile" id="motion-' +
-              mode +
-              "-" +
-              id +
-              '">예시</div></div><button type="button" data-motion-play="' +
-              id +
-              '" data-motion-mode="' +
-              mode +
-              '">재생</button></div>',
-          )
-          .join("") +
-        "</div>",
-    );
+    $("motion-preview").innerHTML = window.PaletteMotionGallery.markup(config);
   }
   function renderComponents() {
     const q = $("catalog-search").value.trim().toLocaleLowerCase(),
@@ -739,14 +712,7 @@
       $(key === "motion" ? "motion-options" : "layout-options").open = true;
     });
   $("motion-preview").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-motion-play]");
-    if (!b) return;
-    const sample = $(
-      "motion-" + b.dataset.motionMode + "-" + b.dataset.motionPlay,
-    );
-    sample.className = "motion-tile";
-    void sample.offsetWidth;
-    sample.classList.add("ps-motion-" + b.dataset.motionPlay);
+    window.PaletteMotionGallery.replay(e.target);
   });
   $("download-motion")?.addEventListener("click", () =>
     download("selected-motion.css", core.motionCSS(config)),
@@ -874,4 +840,8 @@
   let fontsReady, appliedFontKey;
   window.PaletteComponentDemos.init(() => config);
   render();
+  if (params.has("motion-preview")) {
+    $("motion-options").open = true;
+    $("motion-options").scrollIntoView({ block: "start", behavior: "instant" });
+  }
 })();

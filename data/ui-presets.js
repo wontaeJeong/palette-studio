@@ -53,47 +53,37 @@
       m.id +
       "), easing cubic-bezier(0.2, 0, 0, 1), movement " +
       m.distance +
-      "px. Use fade for toast/tooltip, translate for drawer, subtle scale for dialog and expansion only for accordion content. Respect prefers-reduced-motion: reduce with no transition or animation. Preserve focus, state and content visibility; no infinite decorative animation. Use selected-motion.css or map these values to the existing motion system."
+      "px. Use rise for a bottom toast, fade for saved status, drop for a notification menu, from-left for a left drawer, scale for a dialog and reveal for an inline preview. Respect prefers-reduced-motion: reduce with no transition or animation. Preserve focus, state and content visibility; no infinite decorative animation. Use selected-motion.css or map these values to the existing motion system."
     );
   }
+  // slide and expand remain public classes for projects with earlier handoffs.
+  const distance = "var(--ps-motion-distance)";
+  const reverseDistance = "calc(0px - var(--ps-motion-distance))";
+  const effects = {
+    rise: ["transform: translateY(" + distance + ")", "transform: translateY(0)"],
+    fade: ["opacity: 0", "opacity: 1"],
+    drop: ["transform: translateY(" + reverseDistance + ")", "transform: translateY(0)"],
+    "from-left": ["transform: translateX(" + reverseDistance + ")", "transform: translateX(0)"],
+    scale: ["opacity: 0; transform: scale(0.97)", "opacity: 1; transform: scale(1)"],
+    reveal: ["clip-path: inset(0 50%)", "clip-path: inset(0)"],
+    slide: ["opacity: 0; transform: translateX(" + distance + ")", "opacity: 1; transform: translateX(0)"],
+    expand: ["opacity: 0; clip-path: inset(0 0 100% 0)", "opacity: 1; clip-path: inset(0)"],
+  };
   function motionCSS(id) {
-    const m = motionPresets.find((m) => m.id === id);
-    if (!m) throw Error("Invalid design selection motion");
-    const selector = '[data-ps-motion="' + m.id + '"]';
-    return (
-      '/* Add data-ps-motion="' +
-      m.id +
-      '" to a scoped container. Apply a ps-motion-* class only while entering/expanding; remove after completion before replay. */\n' +
-      selector +
-      " { --ps-motion-duration: " +
-      m.duration +
-      "ms; --ps-motion-distance: " +
-      m.distance +
-      "px; --ps-motion-ease: cubic-bezier(0.2, 0, 0, 1); }\n" +
-      ["fade", "slide", "scale", "expand"]
-        .map(
-          (effect) =>
-            selector +
-            " .ps-motion-" +
-            effect +
-            " { animation: " +
-            (m.duration
-              ? "ps-enter-" +
-                effect +
-                " var(--ps-motion-duration) var(--ps-motion-ease) both"
-              : "none") +
-            "; }",
-        )
-        .join("\n") +
-      "\n" +
-      "@keyframes ps-enter-fade { from { opacity: 0; } to { opacity: 1; } }\n" +
-      "@keyframes ps-enter-slide { from { opacity: 0; transform: translateX(var(--ps-motion-distance)); } to { opacity: 1; transform: translateX(0); } }\n" +
-      "@keyframes ps-enter-scale { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }\n" +
-      "@keyframes ps-enter-expand { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }\n" +
-      "@media (prefers-reduced-motion: reduce) { " +
-      selector +
-      " :is(.ps-motion-fade, .ps-motion-slide, .ps-motion-scale, .ps-motion-expand) { animation: none; transition: none; } }\n"
-    );
+    const preset = motionPresets.find((item) => item.id === id);
+    if (!preset) throw Error("Invalid design selection motion");
+    const scope = `[data-ps-motion="${id}"]`;
+    const classes = Object.keys(effects).map((effect) => ".ps-motion-" + effect);
+    return [
+      `/* Add ${scope} to the container. Apply a ps-motion-* class to the entering element. */`,
+      `${scope} { --ps-motion-duration: ${preset.duration}ms; --ps-motion-distance: ${preset.distance}px; --ps-motion-ease: cubic-bezier(0.2, 0, 0, 1); }`,
+      ...Object.entries(effects).map(([effect, [from, to]]) => {
+        const animation = preset.duration ? `ps-enter-${effect} var(--ps-motion-duration) var(--ps-motion-ease) both` : "none";
+        return `${scope} .ps-motion-${effect} { animation: ${animation}; }\n@keyframes ps-enter-${effect} { from { ${from}; } to { ${to}; } }`;
+      }),
+      `@media (prefers-reduced-motion: reduce) { ${scope} :is(${classes.join(", ")}) { animation: none; transition: none; } }`,
+      "",
+    ].join("\n");
   }
   return {
     navigationPresets,

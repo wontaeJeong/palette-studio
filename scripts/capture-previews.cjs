@@ -24,6 +24,7 @@ const pathsToHash = [
   "scripts/bundle.py",
   "assets/studio.js",
   "sample-markup.js",
+  "motion-gallery.js",
   "index.html",
   "app.js",
   "css/studio.css",
@@ -361,9 +362,11 @@ async function main() {
       await page.selectOption("#catalog-navigation", "hybrid");
       await page.locator("#layout-options").scrollIntoViewIfNeeded();
       await shoot(page, "design-catalog-layout.png", { keepScroll: true });
+      await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.selectOption("#catalog-motion", "extended");
       await page.locator("#motion-options").scrollIntoViewIfNeeded();
       await shoot(page, "design-catalog-motion.png", { keepScroll: true });
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.click("#ui-theme");
       await shoot(page, "design-catalog-ui-dark.png");
       await context.close();

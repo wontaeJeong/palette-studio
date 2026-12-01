@@ -11,6 +11,24 @@
         ],
         "createdAt": "2026-11-30T23:58:19.402Z",
         "reason": "Agent review: the dashboard stepper rail changes with aria-current=\"step\" and the current-step text. The exception-summary demo shows a warning rail only for outstanding exceptions, alongside their label and count."
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "data/navigation-designs.js"
+        ],
+        "createdAt": "2026-12-01T08:38:13.710Z",
+        "reason": "Agent review: the underline navigation preset sets border-radius:0 and a 3px bottom border only on the current page, marked with aria-current=\"page\"."
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "css/catalog.css"
+        ],
+        "createdAt": "2026-12-01T08:38:13.722Z",
+        "reason": "Agent review: the 3px underline belongs to the selected sample tab and follows aria-selected when the tab changes, as specified in agents/DESIGN-CONTRACT.md."
       }
     ]
   }

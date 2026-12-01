@@ -3,8 +3,8 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const crypto = require("node:crypto");
-const os = require("node:os");
+const { reconcile, outputPath, digest } = require("./handoff-output.cjs");
+const { withOutputLock } = require("./handoff-io.cjs");
 const handoff = require("../data/handoff-core.js");
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(file, "utf8");
@@ -60,6 +60,64 @@ function parse(argv) {
   }
   return result;
 }
+function optionalFiles(config) {
+  const result = new Map(Object.entries(handoff.libraryFiles(config, catalog))
+    .map(([name, body]) => [name, Buffer.from(body)]));
+  function asset(name, source, expectedHash) {
+    const bytes = fs.readFileSync(path.join(root, source));
+    if (expectedHash && digest(bytes) !== expectedHash)
+      throw Error("Asset integrity check failed: " + source);
+    result.set(name, bytes);
+  }
+  for (const icon of config.icons)
+    asset("icons/" + icon + ".svg", "assets/icons/" + icon + ".svg");
+  if (config.icons.length) asset("icons/LICENSE-LUCIDE.txt", "assets/icons/LICENSE-LUCIDE.txt");
+  if (config.fonts.source !== "system") {
+    for (const font of handoff.chosenFonts(config, fonts).filter(Boolean)) {
+      for (const face of font.faces)
+        asset("fonts/" + font.id + "/" + path.basename(face.local), face.local, face.sha256);
+      asset("fonts/" + font.id + "/OFL.txt", "assets/fonts/" + font.id + "/OFL.txt");
+    }
+  }
+  return result;
+}
+
+function legacyOwnership(output) {
+  const previous = outputPath(output, "design-profile.json");
+  if (!fs.existsSync(previous)) return new Map();
+  const profile = JSON.parse(read(previous));
+  const old = handoff.normalize({ ...profile, icons: profile.icons?.names }, catalog, fonts, iconCatalog);
+  const owned = optionalFiles(old);
+  // Older generators could overwrite the profile while leaving the previous
+  // recipe and unrelated-looking SVGs behind. Their provenance is now lost.
+  for (const [name, signature] of [
+    ["library-theme.ts", "/* Selected HEX branches only."],
+    ["shadcn-tokens.css", "/* shadcn/ui is a copied-component recipe for "],
+  ]) {
+    if (owned.has(name)) continue;
+    const target = outputPath(output, name);
+    if (fs.existsSync(target) && read(target).startsWith(signature))
+      throw Error("Mixed legacy handoff contains " + name + "; regenerate into an empty directory to preserve untracked assets.");
+  }
+  return owned;
+}
+
+// Validate ownership records against the catalog before resolving any paths.
+// Membership alone never grants permission to remove a project file.
+function optionalNames(config) {
+  const names = new Set(["icons/LICENSE-LUCIDE.txt"]);
+  for (const icon of iconCatalog) names.add("icons/" + icon.name + ".svg");
+  for (const font of fonts.fonts) {
+    names.add("fonts/" + font.id + "/OFL.txt");
+    for (const face of font.faces) names.add("fonts/" + font.id + "/" + path.basename(face.local));
+  }
+  for (const library of require("../data/ui-libraries.js").libraries) {
+    for (const name of Object.keys(handoff.libraryFiles({ ...config, uiLibrary: library.id }, catalog)))
+      names.add(name);
+  }
+  return names;
+}
+
 function main() {
   const flags = parse(process.argv.slice(2));
   if (flags.help) { process.stdout.write(help); return; }
@@ -86,28 +144,14 @@ function main() {
   const config = handoff.normalize(input, catalog, fonts, iconCatalog);
   const output = path.resolve(flags.out || "out/design-handoff");
   const checking = Boolean(flags.check);
-  let files = 0;
+  const files = new Map();
   function save(name, value) {
-    const target = path.join(output, name);
-    if (!target.startsWith(output + path.sep)) throw Error("Unsafe output file " + name);
-    const buffer = Buffer.isBuffer(value) ? value : Buffer.from(value, "utf8");
-    if (checking) {
-      if (!fs.existsSync(target)) throw Error("Missing output: " + target);
-      const actual = fs.readFileSync(target);
-      if (crypto.createHash("sha256").update(buffer).digest("hex") !==
-          crypto.createHash("sha256").update(actual).digest("hex"))
-        throw Error("Generated output drift: " + target);
-    } else {
-      fs.mkdirSync(path.dirname(target), { recursive: true });
-      if (!fs.existsSync(target) || !fs.readFileSync(target).equals(buffer))
-        fs.writeFileSync(target, buffer);
-    }
-    files++;
+    files.set(name, Buffer.isBuffer(value) ? value : Buffer.from(value));
   }
   const profile = handoff.profile(config, catalog);
   save("handoff-config.json", JSON.stringify(config, null, 2) + "\n");
   save("handoff-config.schema.json", read(path.join(root, "data/handoff-config.schema.json")));
-  save("design-profile.json", JSON.stringify(profile, null, 2) + "\n");
+
   save("design-profile.schema.json", read(path.join(root, "data/handoff-profile.schema.json")));
   save("design.md", handoff.designMD(config, catalog));
   save("selected-theme.css", handoff.themeCSS(config, catalog));
@@ -116,7 +160,8 @@ function main() {
   save("selected-fonts.css", handoff.fontCSS(config, fonts));
   save("AGENT-TASK.md", handoff.agentTask(config,catalog));
   save("QA-CHECKLIST.md", handoff.checklist(config));
-  for (const [name,body] of Object.entries(handoff.libraryFiles(config,catalog))) save(name,body);
+  const optional = optionalFiles(config);
+  for (const [name, bytes] of optional) files.set(name, bytes);
   save("README.md", [
     "# Palette Studio project handoff",
     "",
@@ -134,27 +179,14 @@ function main() {
     "Do not alter component architecture solely to match a generic dashboard sample.",
     ""
   ].join("\n"));
-  // Copy selected SVG originals only, plus the full third-party license.
-  for (const icon of config.icons) save("icons/" + icon + ".svg",
-    fs.readFileSync(path.join(root, "assets/icons", icon + ".svg")));
-  if (config.icons.length) save("icons/LICENSE-LUCIDE.txt",
-    fs.readFileSync(path.join(root, "assets/icons/LICENSE-LUCIDE.txt")));
-  if (config.fonts.source !== "system") {
-    const selectedFonts = handoff.chosenFonts(config, fonts);
-    const unique = Array.from(new Map(selectedFonts.filter(Boolean).map((f) => [f.id, f])).values());
-    for (const font of unique) {
-      for (const face of font.faces) {
-        const source = path.join(root, face.local);
-        const bytes = fs.readFileSync(source);
-        if (face.sha256 && crypto.createHash("sha256").update(bytes).digest("hex") !== face.sha256)
-          throw Error("Font integrity check failed: " + face.local);
-        save("fonts/" + font.id + "/" + path.basename(face.local), bytes);
-      }
-      save("fonts/" + font.id + "/OFL.txt", fs.readFileSync(
-        path.join(root, "assets/fonts", font.id, "OFL.txt")));
-    }
+  save("design-profile.json", JSON.stringify(profile, null, 2) + "\n");
+  const apply = () => reconcile(output, files, optional, checking, optionalNames(config), () => legacyOwnership(output));
+  if (checking) apply();
+  else {
+    fs.mkdirSync(output, { recursive: true });
+    withOutputLock(output, apply);
   }
-  console.log((checking ? "Verified" : "Wrote") + " " + files +
+  console.log((checking ? "Verified" : "Wrote") + " " + files.size +
     " handoff files; palette=" + config.palette + " scope=" + config.scope +
     " icons=" + config.icons.length + " path=" + output);
 }

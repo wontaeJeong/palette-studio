@@ -1,6 +1,6 @@
 # 폰트 선택과 CDN 사용
 
-1.1.0부터 컬러·스타일과 별도로 본문과 코드 폰트를 고를 수 있습니다. 기본은 Pretendard Variable + D2Coding, 공급 방식은 **CDN 우선 → 동봉 WOFF2 → 시스템 폰트**입니다. 폰트는 라이트·다크에 공통 적용하며, ‘다크만 변경’은 컬러 변경 범위입니다.
+1.1.0부터 컬러·스타일과 별도로 본문과 코드 폰트를 고를 수 있습니다. 작업실의 기본 세트는 동봉된 Pretendard Variable과 D2Coding을 사용합니다. ‘CDN 우선’을 선택하면 고정 버전 CDN, 동봉 WOFF2, 시스템 폰트 순서로 불러옵니다. 폰트는 라이트·다크에 공통 적용하며, ‘다크만 변경’은 컬러 변경 범위입니다.
 
 | 역할 | 후보 | 고정 버전 | 제공 굵기 |
 |---|---|---|---|
@@ -30,17 +30,17 @@
 
 ## CSS와 앱 통합
 
-CSS 저장에는 색상·스타일과 선택 폰트의 `@font-face`가 포함됩니다. ‘폰트 CSS 저장’은 폰트 설정만 내보냅니다. CDN 우선 CSS는 각 face의 `src`에 CDN URL과 동봉 파일 URL을 순서대로 두며 `font-display: swap`을 사용합니다. 이 순서는 브라우저의 폰트 소스 실패 처리에 따른 fallback이며, JS 로더의 6초 전환 시간까지 CSS만으로 보장하는 것은 아닙니다. 정확한 전환 상태·시간 관리가 필요하면 공유 `font-loader.js`를 기존 로더에 병합하세요.
+내보내기의 ‘폰트 CSS 저장’은 선택한 폰트의 `@font-face`와 본문·코드 폰트 스택을 `selected-fonts.css`로 저장합니다. CDN 우선 CSS는 각 face의 `src`에 CDN URL과 동봉 파일 URL을 순서대로 두며 `font-display: swap`을 사용합니다. 이 순서는 브라우저의 폰트 소스 실패 처리에 따른 fallback이며, JS 로더의 6초 전환 시간까지 CSS만으로 보장하는 것은 아닙니다. 정확한 전환 상태·시간 관리가 필요하면 공유 `font-loader.js`를 기존 로더에 병합하세요.
 
 권장 디렉터리는 다음과 같습니다.
 
 | 경로 | 내용 |
 |---|---|
-| `design/selected-theme.css` 또는 `selected-fonts.css` | 내보낸 CSS |
+| `design/selected-fonts.css` | 내보낸 폰트 CSS |
 | `design/design-profile.json` | 선택 프로필 |
-| `design/palette-studio/assets/fonts/` | 선택한 폰트와 해당 OFL.txt |
+| `design/fonts/<폰트 ID>/` | 해당 폰트의 WOFF2 파일과 OFL.txt |
 
-내보낸 CSS의 동봉 경로는 CSS 파일 기준 `./palette-studio/assets/fonts/...`입니다. 다른 위치에 넣으면 URL도 조정하세요. 제품에는 선택한 폰트 패밀리만 복사하면 됩니다. 모든 패밀리나 큰 미리보기 HTML을 제품 번들에 넣을 필요는 없습니다.
+내보낸 CSS는 파일 위치를 기준으로 `./fonts/<폰트 ID>/<파일명>.woff2`를 읽습니다. 내보내기에서 저장한 설정 JSON으로 `node scripts/create-design-handoff.cjs --config handoff-config.json --out design`을 실행하면 선택한 폰트와 필요한 한글 보완 폰트, 각 라이선스가 이 경로에 함께 생성됩니다. 파일을 직접 배치할 때도 같은 폴더 구조를 유지하세요.
 
 빠른 기본 적용은 `css/fonts-cdn.css`를 한 번 import하면 됩니다. 외부 접근이 없는 앱은 `css/fonts-local.css`를 사용합니다. 기본 CSS에는 Pretendard + D2Coding만 포함해 불필요한 폰트 번들이 생기지 않게 합니다. 다른 조합은 미리보기에서 선택해 내보내세요. 이 CSS의 동봉 URL은 해당 CSS 위치 기준 `../assets/fonts/...`입니다. 앱에서 이동할 때 이 상대 관계를 유지하세요. React·Tailwind·Vanilla 예제에도 기본 폰트 CSS를 연결했습니다.
 

@@ -210,7 +210,7 @@
       "탐색",
       "어느 화면에 있는지 보여주는 경로",
       "빵부스러기 경로 내비",
-      "Use labeled navigation and ordered list; current page aria-current=page, previous segments are links with non-color cues.",
+      "Use labeled navigation and ordered list; current page aria-current=page, previous segments are links with non-color cues. Outline the current segment for outline treatment and fill it with the accent for solid treatment.",
     ],
     [
       "pagination",
@@ -237,7 +237,7 @@
       "콘텐츠",
       "진행 중이나 완료 상태를 짧게 표시",
       "칩 태그 상태 라벨",
-      "Pair semantic status color with readable text; no color-only meaning. Static badges are not buttons and must not enter tab order.",
+      "Pair semantic status color with readable text; no color-only meaning. Static badges are not buttons and must not enter tab order. Keep each status hue: soft badges use its subtle surface, outline badges use a stronger status border on the canvas, and solid badges use the status foreground as fill with canvas-colored text.",
     ],
     [
       "accordion",

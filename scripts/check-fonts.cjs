@@ -28,6 +28,19 @@ async function setFontSource(page, value) {
   await page.selectOption("#font-source", value);
   await page.keyboard.press("Escape");
 }
+async function renderedFonts(page, selector) {
+  const session = await page.context().newCDPSession(page);
+  try {
+    await session.send("DOM.enable");
+    await session.send("CSS.enable");
+    const { root } = await session.send("DOM.getDocument");
+    const { nodeId } = await session.send("DOM.querySelector", { nodeId: root.nodeId, selector });
+    const { fonts } = await session.send("CSS.getPlatformFontsForNode", { nodeId });
+    return fonts.filter((font) => font.isCustomFont && font.glyphCount > 0).map((font) => font.familyName);
+  } finally {
+    await session.detach();
+  }
+}
 async function main() {
   let browser = await chromium.launch(options);
   const report = {
@@ -110,6 +123,13 @@ async function main() {
       await page.locator("#code-font").inputValue(),
       "ibm-plex-mono",
     );
+    const card = '[data-font-id="source-serif-4"][data-preview-source="cdn"] .font-sample';
+    await page.locator(card).waitFor();
+    const codeFaces = await renderedFonts(page, ".mock-code code");
+    const cardFaces = await renderedFonts(page, card);
+    assert(codeFaces.includes("IBM Plex Mono"), "code sample must render the selected code font");
+    assert(cardFaces.includes("Source Serif 4"), "font card must render its Latin face");
+    assert(cardFaces.includes("Pretendard Variable"), "Latin font card must render its Korean fallback");
     let profile = await page.evaluate(() => PaletteStudio.profile());
     assert(
       (await page.evaluate(() => PaletteStudio.fontCSS())).includes("D2Coding"),

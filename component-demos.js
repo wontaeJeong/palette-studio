@@ -49,6 +49,7 @@
     el.style.removeProperty("display");
     el.setAttribute("popover", "manual");
     scope(el, trigger);
+    el.classList.add("ps-motion-fade");
     el.showPopover();
     tip = { el, trigger };
     place(el, trigger);
@@ -91,7 +92,7 @@
     hideTip();
     const el = document.createElement("section");
     el.id = "demo-" + kind;
-    el.className = "anchored-surface";
+    el.className = "anchored-surface ps-motion-drop";
     el.setAttribute("popover", "manual");
     el.setAttribute("role", kind === "menu" ? "menu" : "dialog");
     el.setAttribute(
@@ -194,7 +195,7 @@
     const [glyph, title, description] = messages[status] || messages.success;
     while (notices.size >= 3) dismissToast(notices.keys().next().value);
     const el = document.createElement("article");
-    el.className = "toast-item";
+    el.className = "toast-item ps-motion-rise";
     scope(el, trigger);
     el.dataset.status = status;
     el.dataset.treatment = getConfig().designSelection.components.toast;
@@ -434,6 +435,7 @@
       const el = $("demo-" + action);
       scope(el, trigger);
       el.dataset.treatment = getConfig().designSelection.components[action];
+      el.classList.add(action === "drawer" ? "ps-motion-slide" : "ps-motion-scale");
       el.showModal();
       el.addEventListener(
         "close",

@@ -15,10 +15,14 @@
   var variants = ["outline", "accent", "duotone", "filled"];
   var storageKey = "palette-studio-icons-v1";
   var readStorage = function (key) {
-    try { return JSON.parse(localStorage.getItem(key) || "{}"); }
+    try {
+      var value = JSON.parse(localStorage.getItem(key));
+      return value && typeof value === "object" ? value : {};
+    }
     catch (_) { return {}; }
   };
-  var mainState = readStorage("palette-studio-v1");
+  var mainState = readStorage("palette-studio-handoff-v1");
+  var legacyState = readStorage("palette-studio-v1");
   var saved = readStorage(storageKey);
   var params = new URLSearchParams(location.hash.slice(1));
   var paletteIds = palettes.map(function (p) { return p.id; });
@@ -26,8 +30,8 @@
     return allowed.indexOf(value) >= 0 ? value : fallback;
   };
   var state = {
-    palette: choose(params.get("palette") || saved.palette || mainState.palette,
-      paletteIds, paletteKit.defaultPalette || paletteIds[0]),
+    palette: [params.get("palette"), mainState.palette, saved.palette, legacyState.palette]
+      .find(function (id) { return paletteIds.includes(id); }) || paletteKit.defaultPalette || paletteIds[0],
     mode: choose(params.get("mode") || saved.mode, modes, "split"),
     variant: choose(params.get("variant") || saved.variant, variants, "outline"),
     size: choose(Number(params.get("size") || saved.size || 24), [16, 20, 24, 28, 32, 36, 40], 24),
@@ -130,7 +134,9 @@
       state.variant === "duotone" ? "--color-ink-muted" :
       state.variant === "filled" ? "--color-on-accent" : "--color-accent";
     if (state.codeKind === "html") {
-      return '<span style="' + (state.variant === "filled" ?
+      var duotone = state.variant === "duotone";
+      var styleRule = duotone ? '<style>.icon-duotone svg > :nth-child(even) { stroke: var(--color-accent); }</style>\n' : "";
+      return styleRule + '<span' + (duotone ? ' class="icon-duotone"' : '') + ' style="' + (state.variant === "filled" ?
         "background:var(--color-accent);color:var(--color-on-accent);padding:8px;border-radius:8px;" :
         "color:var(" + token + ");") + 'display:inline-flex">\n  ' +
         svg + "\n</span>\n<!-- SVG is inline, so currentColor is inherited. -->";
@@ -148,10 +154,11 @@
       var iconName = JSON.stringify(icon.label);
       var selectedVariant = state.variant === "outline" ? "default" :
         state.variant === "duotone" ? "muted" : "accent";
-      if (state.variant === "filled") return
-        'import { ' + comp + ', IconTile } from "@palette-studio/icons-react";\n\n' +
+      if (state.variant === "filled") {
+        return 'import { ' + comp + ', IconTile } from "@palette-studio/icons-react";\n\n' +
         "<IconTile icon={" + comp + "} size={" + state.size +
-        "} aria-label={" + iconName + "} />";
+        "} strokeWidth={" + state.stroke + "} aria-label={" + iconName + "} />";
+      }
       return 'import { ' + comp + ' } from "@palette-studio/icons-react";\n\n' +
         "<" + comp + " size={" + state.size + "} strokeWidth={" + state.stroke +
         '} variant="' + selectedVariant + '"' +

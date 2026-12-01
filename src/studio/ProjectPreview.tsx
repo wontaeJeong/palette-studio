@@ -9,6 +9,7 @@ import type { PaletteId } from "../core/types";
 function ProjectPane({
   mode,
   index,
+  paletteId,
   previewPage,
   setPreviewPage,
   projects,
@@ -16,17 +17,16 @@ function ProjectPane({
 }: {
   mode: "light" | "dark";
   index: number;
+  paletteId: PaletteId;
   previewPage: string;
   setPreviewPage: (page: string) => void;
   projects: readonly SampleProject[];
   addProject: (name: string) => void;
 }) {
-  const { config, view, notice } = useStudio(),
+  const { config, notice } = useStudio(),
     [query, setQuery] = useState(""),
     [name, setName] = useState(""),
-    p = palette(
-      view.mode === "compare" && index === 1 ? view.compare : config.palette,
-    ),
+    p = palette(paletteId),
     selection = config.designSelection,
     v = selection.components,
     navigation = selection.navigation;
@@ -312,6 +312,10 @@ export function ProjectPreview({ copy }: { copy: (text: string) => void }) {
       : view.mode === "compare"
         ? [view.compareMode, view.compareMode]
         : [view.mode];
+  const panes = modes.map((mode, index) => ({
+    mode,
+    paletteId: view.mode === "compare" && index === 1 ? view.compare : config.palette,
+  }));
   return (
     <aside
       id="preview-panel"
@@ -323,11 +327,12 @@ export function ProjectPreview({ copy }: { copy: (text: string) => void }) {
           <h2>미리보기</h2>
         </div>
         <div id="compact-preview" aria-hidden="true">
-          <span data-palette={config.palette} data-theme="light">
-            <i />
-            <b>Aa</b>
-            <em>✓</em>
-          </span>
+          {panes.map(({ mode, paletteId }, index) => (
+            <span key={index} data-palette={paletteId} data-theme={mode}>
+              <b>Aa</b>
+              <em>✓</em>
+            </span>
+          ))}
         </div>
         <button
           id="toggle-preview"
@@ -391,10 +396,11 @@ export function ProjectPreview({ copy }: { copy: (text: string) => void }) {
           <span className="help">프로젝트 UI 예시 · 프레임워크 중립</span>
         </div>
         <div id="project-stage" data-view={view.mode}>
-          {modes.map((mode, i) => (
+          {panes.map(({ mode, paletteId }, i) => (
             <ProjectPane
               key={i}
               mode={mode}
+              paletteId={paletteId}
               index={i}
               previewPage={previewPage}
               setPreviewPage={setPreviewPage}

@@ -2,9 +2,10 @@ import React, {
   useState,
   useRef,
   useImperativeHandle,
+  useLayoutEffect,
   forwardRef,
 } from "react";
-import { useStudio } from "./context";
+import { store, useStudio } from "./context";
 import {
   outputs,
   core,
@@ -54,8 +55,16 @@ export const ExportDialog = forwardRef<
 >(function ExportDialog({ copy }, ref) {
   const { config, update } = useStudio(),
     dialog = useRef<HTMLDialogElement>(null),
+    draftProject = useRef(config.project),
     [draft, setDraft] = useState(config.project),
     [valid, setValid] = useState(true);
+  useLayoutEffect(() => {
+    if (draftProject.current !== config.project) {
+      draftProject.current = config.project;
+      setDraft(config.project);
+      setValid(true);
+    }
+  }, [config.project]);
   useImperativeHandle(
     ref,
     () => ({
@@ -114,6 +123,8 @@ export const ExportDialog = forwardRef<
               setDraft(e.target.value);
               try {
                 update({ project: e.target.value });
+                // Keep typing whitespace in the draft while tracking the normalized project.
+                draftProject.current = store.getSnapshot().project;
                 setValid(true);
               } catch {
                 setValid(false);

@@ -200,10 +200,10 @@ const { pathToFileURL } = require("node:url");
     );
     await fresh.goto(url + "#selection=invalid");
     await fresh.reload();
-    assert.equal(
-      (await fresh.evaluate(() => PaletteCatalog.getConfig())).designSelection
-        .set,
-      "studio",
+    assert.deepEqual(
+      await fresh.evaluate(() => PaletteCatalog.getConfig()),
+      before,
+      "an invalid link must preserve the last valid selection",
     );
     await fresh.evaluate(
       (config) =>
